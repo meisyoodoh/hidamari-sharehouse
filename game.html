@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><link rel="icon" href="favicon.png">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>こもれびシェアハウス</title>
+  <title>ひだまりシェアハウス</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="cast-switch.css">
   <link rel="stylesheet" href="extras.css">
@@ -31,10 +31,14 @@
   <link rel="stylesheet" href="pg-achieve.css">
   <link rel="stylesheet" href="pg-bond.css">
   <link rel="stylesheet" href="pg-theme.css">
+  <script defer src="data.js"></script>
   <script src="system.js"></script>
   <script src="cast-switch.js"></script>
-<script defer src="cast2/data.js"></script>
+  <script defer src="cast-reset.js" data-target="GAME_DATA"></script>
+<script>if (window.PgCast.id === 2) document.write('<scr' + 'ipt defer src="cast2/data.js"><\/script>');</script>
   <script defer src="cast2/stage-events.js"></script>
+  <script defer src="hidamari-love-stories.js"></script>
+  <script defer src="hidamari-love.js"></script>
   <script defer src="pg-system.js"></script>
   <script defer src="save-kit.js"></script>
   <script defer src="extras.js"></script>
@@ -50,13 +54,20 @@
 <script defer src="pg-map.js"></script>
 <script defer src="pg-slideshow.js"></script>
 <script defer src="pg-settei.js"></script>
-<script defer src="cast2/side-data.js"></script>
+<script defer src="side-data.js"></script>
+<script defer src="cast-reset.js" data-target="SIDE_STORY"></script>
+<script>if (window.PgCast.id === 2) document.write('<scr' + 'ipt defer src="cast2/side-data.js"><\/script>');</script>
+<script defer src="rival-h.js"></script>
 <script defer src="cast2/rival-k.js"></script>
 <script defer src="pg-side.js"></script>
-<script defer src="cast2/greet-data.js"></script>
+<script defer src="greet-data.js"></script>
+<script defer src="cast-reset.js" data-target="GREET_DATA"></script>
+<script>if (window.PgCast.id === 2) document.write('<scr' + 'ipt defer src="cast2/greet-data.js"><\/script>');</script>
 <script defer src="pg-greet.js"></script>
   <script defer src="pg-complete.js"></script>
-<script defer src="cast2/notes-data.js"></script>
+<script defer src="notes-data.js"></script>
+<script defer src="cast-reset.js" data-target="NOTES_DATA"></script>
+<script>if (window.PgCast.id === 2) document.write('<scr' + 'ipt defer src="cast2/notes-data.js"><\/script>');</script>
 <script defer src="pg-notes.js"></script>
 <script defer src="pg-shortcut.js"></script>
 <script defer src="pg-resume.js"></script>

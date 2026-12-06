@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const enabled = !(window.GAME_SYSTEM && window.GAME_SYSTEM.system && window.GAME_SYSTEM.system.enable_cast_switch === false);
-  const id = 2; /* 公開版：新しい住人8人（こもれび）の組だけを収録 */
+  const id = enabled && new URL(window.location.href).searchParams.get('cast') === '1' ? 1 : 2;
   const api = window.PgCast = {id, enabled};
   if (id === 2) {
     const prefix = 'sharehouse-cast2:';
@@ -41,13 +41,13 @@
   }
   document.addEventListener('DOMContentLoaded', () => {
     const box = document.getElementById('castChoice'), label = document.getElementById('castCurrent'), button = document.getElementById('castSwitchButton');
-    return; /* 公開版：組の切り替えは出さない */
+    if (!enabled || !box || !label || !button) return;
     box.hidden = false;
     label.textContent = id === 2 ? '現在：新しい住人8人' : '現在：これまでの住人8人';
     button.textContent = id === 2 ? 'これまでの住人8人に切り替える' : '新しい住人8人に切り替える';
     button.addEventListener('click', () => {
       const url = new URL(window.location.href);
-      if (id === 2) url.searchParams.delete('cast'); else url.searchParams.set('cast', '2');
+      if (id === 2) url.searchParams.set('cast', '1'); else url.searchParams.delete('cast');
       window.location.href = url.href;
     });
   }, {once:true});
