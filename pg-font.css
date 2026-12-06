@@ -1,0 +1,20 @@
+/* 基本書体は継承させ、入力欄や記号など個別の指定を妨げない。 */
+:root, body, #game, .house-extras-overlay, .hm-overlay, .house-save-overlay, .house-extras-notice {
+  font-family: var(--pg-base-font, "Yu Gothic UI", Meiryo, sans-serif);
+}
+#game .brand span:first-child, #game .eyebrow { letter-spacing: .15em; }
+body, #game, .house-extras-overlay, .hm-overlay, .house-save-overlay { font-size: var(--pg-base-font-size, 16px); line-height: var(--pg-base-line-height, 1.65); }
+#game .title-screen h1 { font-size: var(--pg-title-heading-size, 28px); line-height: 1.35; }
+#game .title-screen #subtitleText, #game .title-screen .title-copy, #game .ending-message { font-size: 16px; line-height: 1.65; }
+#game .ending-inner h2 { font-size: var(--pg-ending-heading-size, 24px); }
+#game .panel-head h2, .house-extras-overlay .house-extras-heading,
+.hm-overlay .hm-title, .house-save-overlay .house-save-heading { font-size: var(--pg-panel-heading-size, 22px); }
+#game h3, .house-extras-overlay h3, .hm-overlay h3, .house-save-overlay h3 { font-size: 19px; }
+#game small, #game .keyboard-note, #game .resident-description, #game .affection-label,
+.house-extras-overlay small, .hm-overlay small, .house-save-overlay small { font-size: 12px; }
+#game #dialogueText {
+  font-family: var(--pg-dialog-font-family, "Yu Gothic UI", Meiryo, sans-serif); font-size: var(--pg-dialog-font, 24px);
+  font-weight: var(--pg-dialog-weight, 600); line-height: var(--pg-dialog-line-height, 1.5); letter-spacing: normal; color: var(--pg-dialog-text-color, #102438);
+  background: rgba(250, 253, 255, var(--pg-dialog-alpha, .22));
+  text-shadow: 0 0 3px var(--pg-dialog-glow-color, #fff), 0 1px 2px var(--pg-dialog-glow-color, #fff), 1px 0 2px var(--pg-dialog-glow-color, #fff), -1px 0 2px var(--pg-dialog-glow-color, #fff);
+}

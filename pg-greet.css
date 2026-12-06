@@ -1,0 +1,35 @@
+#game .pg-greet {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: min(560px, 100%);
+  margin: 8px auto 0;
+  padding: 4px 8px;
+  border: 1px solid var(--pg-resume-summary-border, rgba(255,255,255,.45));
+  border-radius: 12px;
+  background: var(--pg-resume-summary-background, rgba(16,24,40,.62));
+  color: var(--pg-resume-summary-color, #ffffff);
+  font: 13px/1.35 var(--pg-base-font, "Yu Gothic UI", Meiryo, sans-serif);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#game .pg-greet[hidden] { display: none; }
+#game .pg-greet-face {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+#game .pg-greet-name, #game .pg-greet-line { margin: 0; }
+#game .pg-greet-name { font-weight: 700; }
+@media (max-width: 600px) and (min-height: 521px) {
+  #game .title-screen .title-inner > .pg-greet { order: 3; margin-top: 0; }
+}
+@media (max-height: 520px) {
+  #game .title-inner > .pg-greet { order: 7; margin-top: 0; }
+}

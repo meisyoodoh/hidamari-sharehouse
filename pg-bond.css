@@ -1,0 +1,69 @@
+/* 選択の手ごたえ：知らせと、きずなゲージ。会話枠のすぐ上・左端に小さく出す（押せない・進行をふさがない）。 */
+#game .pg-bond {
+  position: absolute; z-index: 4; left: 5vw; bottom: 40%;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  max-width: 90vw; pointer-events: none;
+  font-family: var(--pg-base-font, "Yu Gothic UI", Meiryo, sans-serif);
+}
+#game .pg-bond [hidden] { display: none; }
+#game .pg-bond-notice,
+#game .pg-bond-gauge {
+  box-sizing: border-box; max-width: 100%;
+  border: 1px solid var(--pg-bond-border, #94a3b8); border-radius: 999px;
+  background: var(--pg-bond-background, rgba(250,253,255,.88)); color: var(--pg-bond-color, #102438);
+  box-shadow: 0 2px 8px #2223; line-height: 1.4; overflow-wrap: anywhere;
+}
+#game .pg-bond-notice {
+  padding: 4px 12px; font-size: var(--pg-bond-notice-font-size, 14px); font-weight: 700;
+  border-left: 5px solid var(--pg-bond-stay-color, #64748b);
+  animation: pg-bond-in .25s ease-out;
+}
+#game .pg-bond-notice[data-kind="up"], #game .pg-bond-notice[data-kind="full"] { border-left-color: var(--pg-bond-up-color, #be185d); }
+#game .pg-bond-notice[data-kind="up"]::before, #game .pg-bond-notice[data-kind="full"]::before { content: "♥ "; color: var(--pg-bond-up-color, #be185d); }
+#game .pg-bond-notice[data-kind="stay"]::before, #game .pg-bond-notice[data-kind="down"]::before { content: "… "; color: var(--pg-bond-stay-color, #64748b); }
+#game .pg-bond-gauge {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px;
+  padding: 3px 10px; font-size: var(--pg-bond-gauge-font-size, 12px); font-weight: 700;
+}
+#game .pg-bond-name::before { content: "♥ "; color: var(--pg-bond-up-color, #be185d); }
+#game .pg-bond-track { position: relative; display: inline-flex; align-items: center; gap: 3px; }
+#game .pg-bond-pip {
+  width: var(--pg-bond-pip-size, 11px); height: var(--pg-bond-pip-size, 11px); box-sizing: border-box;
+  border: 1px solid var(--pg-bond-up-color, #be185d); border-radius: 50%; background: transparent;
+}
+#game .pg-bond-pip.is-on { background: var(--pg-bond-up-color, #be185d); }
+#game .pg-bond-line {
+  width: 2px; height: calc(var(--pg-bond-pip-size, 11px) + 8px); border-radius: 1px;
+  background: var(--pg-bond-line-color, #1d4ed8);
+}
+#game .pg-bond-bar {
+  display: inline-block; width: 96px; height: 8px; border: 1px solid var(--pg-bond-up-color, #be185d);
+  border-radius: 4px; overflow: visible; box-sizing: border-box;
+}
+#game .pg-bond-bar .pg-bond-fill { display: block; height: 100%; border-radius: 3px; background: var(--pg-bond-up-color, #be185d); }
+#game .pg-bond-bar .pg-bond-line { position: absolute; top: -5px; height: 16px; transform: translateX(-1px); }
+#game .pg-bond-value { font-variant-numeric: tabular-nums; }
+#game .pg-bond-remain { font-weight: 400; }
+#game .pg-bond-gauge.is-reached .pg-bond-remain { color: var(--pg-bond-up-color, #be185d); font-weight: 700; }
+#game .pg-bond-gauge.is-up { animation: pg-bond-pulse .6s ease-out; }
+@keyframes pg-bond-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes pg-bond-pulse { 0% { transform: scale(1); } 35% { transform: scale(1.08); } 100% { transform: scale(1); } }
+
+/* 題名・結末・エラーの画面と「画像のみ」の間は出さない。 */
+#game:has(#titleScreen:not([hidden])) .pg-bond,
+#game:has(#endingScreen:not([hidden])) .pg-bond,
+#game:has(#errorScreen:not([hidden])) .pg-bond,
+#game.pg-event-image-only .pg-bond { display: none; }
+
+@media (max-width: 600px) {
+  #game .pg-bond-notice { padding: 3px 10px; font-size: 13px; }
+  #game .pg-bond-gauge { padding: 2px 8px; font-size: 11px; gap: 1px 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #game .pg-bond-notice, #game .pg-bond-gauge.is-up { animation: none; }
+}
+@media (forced-colors: active) {
+  #game .pg-bond-notice, #game .pg-bond-gauge { background: Canvas; color: CanvasText; border-color: CanvasText; }
+  #game .pg-bond-pip { border-color: CanvasText; } #game .pg-bond-pip.is-on { background: Highlight; }
+  #game .pg-bond-line { background: CanvasText; }
+}

@@ -1,0 +1,43 @@
+.pg-view-overlay { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: var(--pg-view-outer-padding, 16px); background: var(--pg-panel-backdrop, #0f172acc); font: 16px/1.65 var(--pg-base-font, "Yu Gothic UI", Meiryo, sans-serif); color: #172033; }
+.pg-view-panel { box-sizing: border-box; width: var(--pg-view-panel-width, min(100%, 420px)); max-height: calc(100dvh - 32px); overflow: auto; padding: var(--pg-view-panel-padding, 20px); border: 1px solid #cbd5e1; border-radius: var(--pg-panel-radius, 16px); background: var(--pg-panel-background, #fff); box-shadow: var(--pg-panel-shadow, 0 20px 70px #0005); }
+.pg-view-header { position: sticky; top: -20px; z-index: 2; background: var(--pg-panel-background, #fff); display: flex; justify-content: space-between; align-items: center; gap: var(--pg-view-header-gap, 12px); }
+.pg-view-header h2 { margin: 0; font-size: var(--pg-panel-heading-size, 22px); line-height: 1.4; color: #15334d; }
+.pg-view-panel label { display: grid; gap: var(--pg-view-label-gap, 4px); margin-top: var(--pg-view-item-spacing, 14px); font-weight: 700; }
+.pg-view-panel label[hidden] { display: none; }
+.pg-view-audio-enabled { width: 22px; height: 22px; }
+.pg-view-audio-volume { width: 100%; }
+.pg-view-panel select, .pg-view-panel button { box-sizing: border-box; min-height: var(--pg-button-min-height, 44px); max-width: 100%; padding: var(--pg-view-control-padding, 8px 12px); border: 1px solid var(--pg-button-border, #94a3b8); border-radius: var(--pg-button-radius, 9px); background: var(--pg-button-background, #fff); color: var(--pg-button-text, #172033); font: 700 var(--pg-button-font-size, 14px)/1.4 var(--pg-base-font, "Yu Gothic UI", Meiryo, sans-serif); }
+.pg-view-panel select { width: 100%; }
+.pg-view-panel button { cursor: pointer; }
+.pg-view-panel button:hover { background: var(--pg-button-hover, #e0f2fe); }
+.pg-view-panel .pg-view-close { width: 44px; padding: 0; font-size: var(--pg-view-close-symbol-size, 24px); }
+.pg-view-panel small { display: block; margin: 5px 0 14px; font-size: var(--pg-view-help-font-size, 12px); }
+.pg-view-panel p { margin: 10px 0 0; font-size: var(--pg-view-note-font-size, 12px); }
+.pg-view-panel :focus-visible { outline: var(--pg-focus-width, 3px) solid var(--pg-focus-color, #b45309); outline-offset: 3px; }
+@media (max-width: 600px) { .pg-view-overlay { padding: 8px; } .pg-view-panel { max-height: calc(100dvh - 16px); padding: 14px; } .pg-view-header { top: -14px; } }
+
+.pg-view-panel .pg-view-outline-label { display: flex; align-items: center; gap: 8px; }
+.pg-view-outline { width: 22px; height: 22px; flex: none; }
+/* 後から読み込まれる pg-polish より詳細度を高くし、既定 OFF の外観を保つ。 */
+#game.pg-strong-outline #dialogueText {
+  background: rgba(250,253,255,max(.5, var(--pg-dialog-alpha, .22)));
+}
+#game.pg-strong-outline #dialogueText, #game.pg-strong-outline .choice,
+#game.pg-strong-outline .reader-progress, #game.pg-strong-outline.pg-event-on .brand {
+  text-shadow: 2px 0 var(--pg-dialog-glow-color, #fff), -2px 0 var(--pg-dialog-glow-color, #fff),
+    0 2px var(--pg-dialog-glow-color, #fff), 0 -2px var(--pg-dialog-glow-color, #fff),
+    2px 2px var(--pg-dialog-glow-color, #fff), -2px -2px var(--pg-dialog-glow-color, #fff),
+    2px -2px var(--pg-dialog-glow-color, #fff), -2px 2px var(--pg-dialog-glow-color, #fff),
+    1px 0 var(--pg-dialog-glow-color, #fff), -1px 0 var(--pg-dialog-glow-color, #fff),
+    0 1px var(--pg-dialog-glow-color, #fff), 0 -1px var(--pg-dialog-glow-color, #fff);
+}
+#game.pg-strong-outline #speaker {
+  text-shadow: 2px 0 var(--pg-base-navy, #142a42), -2px 0 var(--pg-base-navy, #142a42),
+    0 2px var(--pg-base-navy, #142a42), 0 -2px var(--pg-base-navy, #142a42),
+    2px 2px var(--pg-base-navy, #142a42), -2px -2px var(--pg-base-navy, #142a42),
+    2px -2px var(--pg-base-navy, #142a42), -2px 2px var(--pg-base-navy, #142a42);
+}
+
+/* オートと音の開始位置を区切る。文字関連は先頭にまとまる。 */
+.pg-view-panel label:has(.pg-view-auto) { border-top: 1px solid var(--pg-button-border, #94a3b8); padding-top: 12px; }
+.pg-view-panel .pg-view-typewriter-label + .pg-view-audio-label { border-top: 1px solid var(--pg-button-border, #94a3b8); padding-top: 12px; }

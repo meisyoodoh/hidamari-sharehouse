@@ -1,0 +1,26 @@
+/* 思い出と結末の画像表示。参照元の cards / landscape に合わせる。 */
+.hm-overlay .hm-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--pg-memory-grid-gap, 20px); }
+.hm-overlay .hm-card { background: var(--pg-memory-card-background, #fff); border: 1px solid var(--pg-panel-card-border, #cbd5e1); border-radius: var(--pg-memory-card-radius, 14px); overflow: hidden; }
+.hm-overlay .hm-caption { display: grid; gap: var(--pg-memory-caption-gap, 4px); padding: var(--pg-memory-caption-padding, 18px); color: #172033; font-size: var(--pg-memory-caption-font-size, 14px); }
+.hm-overlay .hm-caption span { color: #475569; }
+.hm-overlay .pg-art-thumb, .house-extras-overlay .pg-art-thumb {
+  display: block; width: 100%; min-height: 0; max-width: 100%; padding: 0; border: 0;
+  border-radius: 0; background: var(--pg-memory-thumbnail-background, #e2e8f0); cursor: pointer; text-align: left;
+}
+.hm-overlay .pg-art-thumb:hover, .house-extras-overlay .pg-art-thumb:hover { background: var(--pg-memory-thumbnail-background, #e2e8f0); }
+.pg-art-frame { display: block; width: 100%; aspect-ratio: var(--pg-memory-thumbnail-ratio, 16 / 9); overflow: hidden; background: var(--pg-memory-thumbnail-background, #e2e8f0); }
+.pg-art-thumbnail { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pg-art-frame .hm-ph { color: #475569; background: var(--pg-memory-thumbnail-background, #e2e8f0); border: 0; }
+.house-extras-overlay .house-extras-entry .pg-art-thumb { margin: 10px 0; max-width: var(--pg-gallery-image-max-width, 360px); border-radius: var(--pg-gallery-thumbnail-radius, 9px); overflow: hidden; }
+.pg-art-viewer {
+  position: fixed; inset: 0; z-index: 2147483640; background: var(--pg-memory-viewer-background, #142a42); color: #fff;
+  font-family: var(--pg-base-font, "Yu Gothic UI", Meiryo, sans-serif);
+}
+.pg-art-full { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.pg-art-image { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.pg-art-full .hm-ph { width: auto; height: auto; padding: var(--pg-art-missing-padding, 20px); color: #fff; background: var(--pg-memory-viewer-background, #142a42); border: 0; }
+.pg-art-header { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--pg-art-header-gap, 12px); padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 8px max(8px, env(safe-area-inset-left)); background: var(--pg-memory-viewer-header, rgba(20,42,66,.82)); }
+.pg-art-titles { display: grid; gap: var(--pg-art-title-gap, 2px); min-width: 0; overflow-wrap: anywhere; }
+.pg-art-titles strong { font-size: var(--pg-art-title-font-size, 18px); } .pg-art-titles span { font-size: var(--pg-art-subtitle-font-size, 14px); }
+.hm-overlay .pg-art-close, .house-extras-overlay .pg-art-close { flex: 0 0 auto; }
+@media (max-width: 620px) { .hm-overlay .hm-caption { padding: 14px; } .pg-art-titles strong { font-size: 16px; } }

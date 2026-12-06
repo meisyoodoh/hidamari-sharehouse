@@ -1,0 +1,59 @@
+/* 周回の近道（pg-shortcut.js）。
+   題名画面：「はじめから」のすぐ下のボタン。会話の画面：上の帯のすぐ下・左寄せの小さな知らせ
+   （実績の知らせ＝中央、前回までのカード＝右、きずな＝会話枠の左上とは別の場所。縦の位置は pg-shortcut.js が測って決める）。
+   結末の画面：周回のボタンの下のひとこと。 */
+
+/* ---- 題名画面 ---- */
+#game .title-screen .pg-shortcut-start { display: block; margin: 8px auto 0; }
+#game .pg-shortcut-start[hidden], #game .pg-shortcut-note[hidden], #game .pg-shortcut-notice[hidden] { display: none; }
+@media (max-height: 520px) {
+  #game .title-inner > .pg-shortcut-start { order: 3; margin: 0; }
+}
+@media (max-width: 600px) and (min-height: 521px) {
+  #game .title-screen .title-inner > .pg-shortcut-start { order: 2; margin: 0; }
+}
+
+/* ---- 結末の画面 ---- */
+#game .ending-inner > .pg-shortcut-note {
+  order: 3; margin: 0; max-width: min(560px, 100%);
+  font-family: var(--pg-base-font, "Yu Gothic UI", Meiryo, sans-serif); font-size: var(--pg-lap-shortcut-font-size, 14px);
+  line-height: 1.4; text-align: center; overflow-wrap: anywhere; opacity: .92;
+}
+
+/* ---- 会話の画面：知らせ ---- */
+#game .pg-shortcut-notice {
+  position: absolute; z-index: 4; top: 64px; left: max(12px, env(safe-area-inset-left, 0px));
+  box-sizing: border-box; width: fit-content; max-width: min(520px, calc(100% - 24px));
+  display: flex; flex-wrap: wrap; align-items: center; align-content: start; gap: 4px 8px; padding: 6px 8px 6px 12px;
+  border: 1px solid var(--pg-lap-shortcut-notice-border, #94a3b8); border-left: 5px solid var(--pg-lap-shortcut-notice-accent, #0f766e); border-radius: 12px;
+  background: var(--pg-lap-shortcut-notice-background, rgba(250,253,255,.94)); color: var(--pg-lap-shortcut-notice-color, #102438);
+  box-shadow: 0 4px 14px #2224;
+  font-family: var(--pg-base-font, "Yu Gothic UI", Meiryo, sans-serif); font-size: var(--pg-lap-shortcut-font-size, 14px);
+  line-height: 1.45; text-align: left; overflow-wrap: anywhere;
+  overflow-y: auto; overscroll-behavior: contain;
+  animation: pg-shortcut-in .25s ease-out;
+}
+#game .pg-shortcut-message { flex: 1 1 12em; min-width: 0; font-weight: 700; }
+#game .pg-shortcut-action {
+  flex: none; max-width: 100%; min-height: 32px; padding: 2px 12px;
+  border: 1px solid var(--pg-lap-shortcut-notice-accent, #0f766e); border-radius: var(--pg-button-radius, 9px);
+  background: var(--pg-button-background, #fff); color: var(--pg-button-text, #172033);
+  font: inherit; font-weight: 700; cursor: pointer;
+}
+#game .pg-shortcut-action:hover { background: var(--pg-button-hover, #e0f2fe); }
+#game .pg-shortcut-close {
+  flex: none; min-width: 32px; min-height: 32px; padding: 0;
+  border: 1px solid var(--pg-lap-shortcut-notice-border, #94a3b8); border-radius: 8px;
+  background: transparent; color: inherit; font-size: 1.1em; line-height: 1; cursor: pointer;
+}
+#game .pg-shortcut-close:hover { background: #0f766e1a; }
+@keyframes pg-shortcut-in { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 420px) {
+  #game .pg-shortcut-notice {
+    left: 8px; width: calc(100% - 16px); max-width: none; flex-wrap: nowrap; padding: 4px 6px 4px 10px;
+  }
+  #game .pg-shortcut-message { flex: 1 1 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #game .pg-shortcut-action { max-width: 50%; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) { #game .pg-shortcut-notice { animation: none; } }
+@media (forced-colors: active) { #game .pg-shortcut-notice, #game .pg-shortcut-action, #game .pg-shortcut-close { border-color: CanvasText; } }

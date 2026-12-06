@@ -1,0 +1,56 @@
+.house-extras-overlay {
+  position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center;
+  justify-content: center; padding: 1rem; background: rgba(17, 19, 29, .72);
+  box-sizing: border-box;
+}
+.house-extras-overlay *, .house-extras-overlay *::before, .house-extras-overlay *::after { box-sizing: border-box; }
+.house-extras-panel {
+  width: min(42rem, 100%); max-height: min(80vh, 46rem); max-height: min(80dvh, 46rem);
+  display: flex; flex-direction: column; overflow: hidden; background: #fffaf6; color: #302336;
+  border: 1px solid #d6bed0; border-radius: 1rem; box-shadow: 0 1rem 3rem #0006;
+  font-family: sans-serif; line-height: 1.6;
+}
+.house-extras-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.2rem; border-bottom: 1px solid #decfdc; }
+.house-extras-heading { margin: 0; font-size: 1.25rem; }
+.house-extras-close { flex: none; min-height: 2.75rem; padding: .55rem 1rem; border: 1px solid #765273; border-radius: .6rem; color: #fff; background: #684365; cursor: pointer; font: inherit; }
+.house-extras-close:focus-visible { outline: 3px solid #17629b; outline-offset: 3px; }
+.house-extras-content { padding: 1rem 1.2rem 1.4rem; overflow-y: auto; overscroll-behavior: contain; }
+.house-extras-note, .house-extras-empty, .house-extras-count { margin: 0 0 1rem; }
+.house-extras-note { color: #594b59; font-size: .9rem; }
+.house-extras-count { font-weight: bold; }
+.house-extras-search-controls { position: sticky; top: -1rem; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin-bottom: .8rem; padding: .5rem 0; background: #fffaf6; }
+.house-extras-search-label { flex-basis: 100%; font-weight: bold; }
+.house-extras-search { flex: 1 1 12rem; min-width: 0; min-height: 2.75rem; padding: .55rem .7rem; border: 1px solid #765273; border-radius: .5rem; color: #302336; background: #fff; font: inherit; }
+.house-extras-search:focus-visible { outline: 3px solid #17629b; outline-offset: 2px; }
+.house-extras-search-controls .house-extras-transfer-button { font-size: .9rem; }
+.house-extras-list { display: grid; gap: .65rem; list-style: none; padding: 0; margin: 0; }
+.house-extras-entry { background: #f5edf2; border: 1px solid #e4d5df; border-radius: .6rem; padding: .7rem .85rem; overflow-wrap: anywhere; }
+.house-extras-label { display: block; color: #69415e; }
+.house-extras-text { margin: .25rem 0 0; white-space: pre-wrap; }
+.house-extras-latest { display: inline-block; margin-top: .4rem; color: #69415e; font-size: .85rem; font-weight: bold; }
+.house-extras-error { color: #8b2430; font-weight: bold; overflow-wrap: anywhere; }
+.house-extras-transfer { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.house-extras-transfer-button { min-height: 2.75rem; padding: .5rem .8rem; border: 1px solid #765273; border-radius: .55rem; color: #fff; background: #684365; cursor: pointer; font: inherit; }
+.house-extras-transfer-button:focus-visible { outline: 3px solid #17629b; outline-offset: 2px; }
+.house-extras-feedback { color: #69415e; font-weight: bold; overflow-wrap: anywhere; }
+.house-extras-older { margin-top: 1rem; padding: .8rem; border: 1px solid #d6bed0; border-radius: .65rem; }
+.house-extras-older-heading { margin: 0 0 .5rem; font-size: 1rem; }
+.house-extras-older-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .5rem; overflow-wrap: anywhere; }
+.house-extras-notice { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; width: 100%; max-width: 38rem; margin: 1rem auto; padding: .6rem .8rem; border: 1px solid #b14d56; border-radius: .6rem; color: #681521; background: #fff3f2; font: .9rem/1.45 sans-serif; text-align: left; overflow-wrap: anywhere; }
+.house-extras-notice[hidden] { display: none !important; }
+.topbar:has(> .house-extras-notice:not([hidden])) { flex-wrap: wrap; }
+.topbar > .house-extras-notice { flex-basis: 100%; margin: 0; max-height: 24vh; max-height: 24dvh; overflow-y: auto; }
+.house-extras-notice:focus-visible { outline: 3px solid #17629b; outline-offset: 2px; }
+.house-extras-notice-close { flex: none; padding: .25rem .5rem; color: #681521; background: #fff; border: 1px solid #b14d56; border-radius: .3rem; font: inherit; cursor: pointer; }
+.house-extras-notice-close:focus-visible { outline: 3px solid #17629b; outline-offset: 2px; }
+@media (max-width: 480px) {
+  .house-extras-overlay { padding: .5rem; }
+  .house-extras-panel { max-height: 90vh; max-height: 90dvh; }
+  .house-extras-header, .house-extras-content { padding-left: .85rem; padding-right: .85rem; }
+}
+@media (max-height: 420px) {
+  .house-extras-search-controls { gap: .3rem; padding: .25rem 0; }
+  .house-extras-search-label { font-size: .8rem; }
+  .house-extras-search { min-height: 2rem; padding: .25rem .45rem; font-size: .9rem; }
+  .house-extras-search-controls .house-extras-transfer-button { min-height: 2rem; padding: .25rem .4rem; font-size: .8rem; }
+}

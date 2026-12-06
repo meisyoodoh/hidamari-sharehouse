@@ -1,0 +1,48 @@
+/* 幅の狭い画面と高さの低い画面は、操作列を一段で横送りにする。 */
+@media (max-width: 600px), (max-height: 500px) {
+  #game .topbar, #game.pg-event-on .topbar {
+    display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch;
+    gap: 4px; padding: 4px 8px; min-height: 0;
+  }
+  #game .brand { flex: none; flex-direction: row; align-items: baseline; gap: 8px; max-height: 23px; overflow: hidden; }
+  #game .brand span + span { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #game .tools {
+    flex: none; width: 100%; min-width: 0; flex-wrap: nowrap; justify-content: flex-start;
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch; gap: 4px;
+  }
+  #game .tools button { flex: 0 0 auto; max-width: none; white-space: nowrap; min-height: 44px; padding: 5px 8px; }
+  #game .pg-event-toggle { top: 106px; right: 5vw; }
+  #game .dialogue, #game .dialogue.has-choices {
+    display: flex; flex-direction: column; bottom: 4px; width: 90vw;
+    max-height: calc(100dvh - 146px); min-height: 0; overflow: visible;
+  }
+  #game #dialogueAnnouncement { display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; }
+  #game .dialogue-header { flex: none; }
+  #game #dialogueText, #game .dialogue.has-choices #dialogueText {
+    flex: 0 1 auto; min-height: 0; max-height: 25dvh; overflow: auto;
+    overscroll-behavior: contain; overflow-wrap: anywhere; padding: 6px 8px;
+  }
+  #game .dialogue .choices {
+    flex: 0 1 auto; min-height: 44px; max-height: 40dvh;
+    overflow-y: auto; overscroll-behavior: contain;
+  }
+  #game .dialogue .choices:empty { display: none; }
+  #game .stage .portrait, #game .stage .portrait:not(:only-child) {
+    height: calc(80% - 110px); bottom: 20%;
+  }
+}
+
+/* 小・標準・大はそれぞれ 15・16.5・18px。保存値は変更しない。 */
+@media (max-width: 600px) {
+  #game #dialogueText { font-size: clamp(15px, calc(var(--pg-dialog-font, 24px) * .375 + 7.5px), 18px); line-height: 1.5; }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  #game .stage.ensemble .portrait:not(:only-child) {
+    width: 39vw;
+    height: 52dvh;
+    bottom: 28%;
+    object-position: center center;
+  }
+}

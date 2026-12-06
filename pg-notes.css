@@ -1,0 +1,44 @@
+/* 住人ノート（pg-notes.js）。実績・設定集と同じ作りのパネル。色は今ある変数を同じ既定値で使う。 */
+.pg-notes { position:fixed; inset:0; z-index:10000; display:flex; flex-direction:column; box-sizing:border-box; padding:10px 12px; gap:8px; overflow:hidden; background:var(--pg-base-navy,#142a42); color:var(--pg-slideshow-text,#fff); font-family:var(--pg-base-font,"Yu Gothic UI",Meiryo,sans-serif); }
+.pg-notes [hidden] { display:none !important; }
+.pg-notes-head { display:flex; flex:none; align-items:center; justify-content:space-between; gap:8px; }
+.pg-notes-titles { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px; min-width:0; }
+.pg-notes-title { margin:0; font-size:1.25rem; }
+.pg-notes-count { margin:0; font-weight:700; }
+.pg-notes button { min-width:44px; min-height:44px; box-sizing:border-box; padding:.4em 1em; border:1px solid var(--pg-button-border,#94a3b8); border-radius:var(--pg-button-radius,9px); background:var(--pg-button-background,#fff); color:var(--pg-button-text,#172033); font:inherit; font-weight:700; cursor:pointer; }
+.pg-notes button:focus-visible, .pg-notes-body:focus-visible { outline:3px solid var(--pg-focus-color,#b45309); outline-offset:2px; }
+/* 住人のボタン：顔と名前。広い画面は 1 段、狭い画面は 4 人ずつ 2 段。 */
+.pg-notes-tabs { display:grid; flex:none; grid-template-columns:repeat(auto-fit,minmax(76px,1fr)); gap:6px; padding:3px; }
+.pg-notes .pg-notes-tab { position:relative; display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0; padding:5px 4px; font-size:.82rem; line-height:1.25; }
+.pg-notes .pg-notes-tab[aria-pressed="true"] { background:var(--pg-primary-background,#1d4ed8); color:var(--pg-primary-text,#fff); border-color:transparent; }
+.pg-notes-tab-name { max-width:100%; overflow-wrap:anywhere; text-align:center; }
+.pg-notes-face, .pg-notes-portrait { display:block; flex:none; overflow:hidden; border-radius:50%; background:#e2e8f0; }
+.pg-notes-face { width:40px; height:40px; }
+.pg-notes-portrait { width:84px; height:84px; border:2px solid #fff; }
+/* 立ち絵の上のほう（顔）を丸く切り出す。 */
+.pg-notes-face img, .pg-notes-portrait img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 0; }
+.pg-notes-dot { position:absolute; top:4px; right:4px; width:11px; height:11px; border:2px solid #fff; border-radius:50%; background:#16a34a; }
+.pg-notes-body { flex:1 1 0; min-height:0; overflow:auto; padding:3px; }
+.pg-notes-person { display:flex; align-items:center; gap:12px; margin:2px 0 10px; }
+.pg-notes-person-main { min-width:0; }
+.pg-notes-name { margin:0; font-size:1.2rem; line-height:1.3; overflow-wrap:anywhere; }
+.pg-notes-person-count { margin:.2em 0 0; }
+.pg-notes-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr)); gap:8px; margin:0; padding:0; list-style:none; }
+.pg-notes-item { min-width:0; box-sizing:border-box; padding:9px 11px; border:1px solid #94a3b8; border-radius:10px; background:#fff; color:#172033; }
+.pg-notes-item.is-locked { border-style:dashed; background:#e2e8f0; color:#334155; }
+.pg-notes-item.is-new { border-color:#16a34a; box-shadow:0 0 0 2px #16a34a; }
+.pg-notes-item-title { margin:0 0 .3em; font-size:1rem; line-height:1.35; overflow-wrap:anywhere; }
+.pg-notes-item-body, .pg-notes-item-hint { margin:0; line-height:1.6; overflow-wrap:anywhere; }
+.pg-notes-empty, .pg-notes-note { margin:.4em 0; line-height:1.5; }
+.pg-notes-note { flex:none; font-size:.86rem; }
+/* 入口のボタンの小さな印（まだ見ていない NEW があるとき）。 */
+#game .pg-notes-has-new::after { content:""; display:inline-block; width:.6em; height:.6em; margin-inline-start:.4em; border-radius:50%; background:#16a34a; box-shadow:0 0 0 2px #fff; vertical-align:.08em; }
+@media (max-width:420px) {
+  .pg-notes { padding:8px; gap:6px; }
+  .pg-notes-title { font-size:1.1rem; }
+  .pg-notes .pg-notes-tab { font-size:.74rem; padding:4px 2px; }
+  .pg-notes-face { width:34px; height:34px; }
+  .pg-notes-portrait { width:64px; height:64px; }
+  .pg-notes-person { gap:10px; margin-bottom:8px; }
+}
+@media (forced-colors:active) { .pg-notes .pg-notes-tab[aria-pressed="true"] { border:3px solid Highlight; } .pg-notes-item, .pg-notes-dot { border-color:CanvasText; } .pg-notes-dot, #game .pg-notes-has-new::after { background:Highlight; } }

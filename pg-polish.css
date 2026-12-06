@@ -1,0 +1,85 @@
+/* HUD: the normal command screen follows the reference's compact inset. */
+#game .topbar { padding: var(--pg-topbar-padding, 15px 24px); gap: 15px; background: linear-gradient(var(--pg-topbar-dark, #0b1c30ed),var(--pg-topbar-light, #0b1c3066)); }
+#game.pg-event-on .topbar { align-items: center; gap: 8px; }
+#game.pg-event-on .brand { flex: 1 1 auto; min-width: 0; }
+#game.pg-event-on .tools { flex: 0 1 auto; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; }
+#game.pg-event-on .tools button { flex: 0 0 auto; min-height: 36px; height: 36px; padding: 4px 8px; font-size: 12px; white-space: nowrap; }
+
+/* The toggle participates in the dialogue flow, so it follows its height. */
+#game.pg-event-on .dialogue, #game.pg-event-on .dialogue.has-choices {
+  display: flex; flex-direction: column; max-height: calc(100dvh - 110px); min-height: 0; overflow: visible;
+}
+#game .dialogue .pg-event-toggle { position: static; align-self: flex-end; flex: none; margin: 0 0 4px; }
+#game.pg-event-image-only .dialogue .pg-event-toggle { visibility: visible; pointer-events: auto; }
+#game.pg-event-on #dialogueAnnouncement { display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; }
+#game.pg-event-on .dialogue-header { flex: none; }
+#game.pg-event-on #dialogueText { flex: 0 1 auto; min-height: 0; overflow: auto; }
+#game.pg-event-on .dialogue .choices { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+
+/* The action strip itself provides the translucent background. */
+#game .reader-actions { height: 46px; min-height: 46px; background: var(--pg-actions-background, rgba(250,253,255,.12)); border-radius: 8px; }
+#game .dialogue .reader-actions button { height: 40px; min-height: 40px; }
+
+@media (max-width: 800px) {
+  #game .topbar { padding: 10px 12px; }
+}
+@media (max-width: 600px), (max-height: 500px) {
+  #game .topbar, #game.pg-event-on .topbar { padding: 4px 8px; }
+  #game.pg-event-on .topbar { align-items: stretch; }
+  #game.pg-event-on .tools { width: 100%; }
+  #game.pg-event-on .dialogue, #game.pg-event-on .dialogue.has-choices { max-height: calc(100dvh - 110px); }
+}
+
+/* 司令役の仕上げ：話者札と本文の間の案内札は、選ぶ場面だけ出す（参照元には無い部品）。 */
+#game #lineHint { display: none; }
+#game .dialogue.has-choices #lineHint {
+  display: block; width: fit-content; margin: 2px 0; padding: var(--pg-choice-hint-padding, 1px 8px); border-radius: var(--pg-choice-hint-radius, 6px);
+  background: var(--pg-choice-hint-background, rgba(250,253,255,.85)); color: var(--pg-choice-hint-text, #15334d); font-size: var(--pg-choice-hint-font-size, 13px); text-shadow: none;
+}
+/* 進捗の文字は背景画に埋もれないよう、参照元の操作帯と同じ紺文字＋白の光彩を強める。 */
+#game .reader-progress {
+  color: var(--pg-progress-color, #18324b); font-size: var(--pg-reader-progress-font-size, 14px); font-weight: 700;
+}
+/* 話者札：参照元は α=.3。対象の背景は明るい室内が多く白文字が読みにくいため .5 に上げる（意図した差）。 */
+#game #speaker { background: var(--pg-speaker-background, rgba(130,25,68,.5)); }
+
+/* 文字の直近に無ぼかしの白／濃色の縁を重ね、画像の明暗に左右されにくくする。 */
+#game #dialogueText {
+  text-shadow: 1px 0 var(--pg-dialog-glow-color, #fff), -1px 0 var(--pg-dialog-glow-color, #fff), 0 1px var(--pg-dialog-glow-color, #fff), 0 -1px var(--pg-dialog-glow-color, #fff),
+    1px 1px var(--pg-dialog-glow-color, #fff), -1px -1px var(--pg-dialog-glow-color, #fff), 1px -1px var(--pg-dialog-glow-color, #fff), -1px 1px var(--pg-dialog-glow-color, #fff), 0 0 4px var(--pg-dialog-glow-color, #fff);
+}
+#game.pg-event-on .brand {
+  text-shadow: 1px 0 #fff, -1px 0 #fff, 0 1px #fff, 0 -1px #fff,
+    1px 1px #fff, -1px -1px #fff, 1px -1px #fff, -1px 1px #fff, 0 0 4px #fff;
+}
+#game #speaker {
+  text-shadow: 1px 0 #391329, -1px 0 #391329, 0 1px #391329, 0 -1px #391329,
+    1px 1px #391329, -1px -1px #391329, 1px -1px #391329, -1px 1px #391329, 0 0 3px #391329;
+}
+/* 進捗の文字：読みやすさのための白い下地は、文字の幅だけにする（帯いっぱいに伸ばさない）。左右の余白 auto で中央に置き、『次へ』は右端のまま。 */
+#game .reader-progress { background: var(--pg-reader-progress-background, rgba(255,255,255,.88)); border-radius: var(--pg-reader-progress-radius, 4px); padding: var(--pg-reader-progress-padding, 1px 8px); margin: 0 auto; }
+#game .dialogue .reader-actions button:disabled { opacity: 1; background: #e2e8f0; color: #475569; }
+#game.pg-event-on .tools { padding: 4px; }
+
+/* 題名画面の『記録をまるごと管理』：畳んだ状態は小さな見出しだけ。開くと白い枠の中に説明とボタン。 */
+#game .pg-title-backup { margin: 10px auto 0; max-width: min(560px, 100%); color: #fff; font-size: 14px; text-align: left; }
+#game .pg-title-backup > summary { cursor: pointer; width: fit-content; margin: 0 auto; padding: 4px 10px; border-radius: 8px; }
+#game .pg-title-backup[open] { padding: 10px 14px; border-radius: var(--pg-title-backup-radius, 12px); background: var(--pg-title-backup-background, rgba(255,255,255,.94)); color: var(--pg-title-backup-text, #172033); }
+
+/* 題名の副操作は幅いっぱいを使い、折り返しは最大２行。 */
+#game .title-screen .title-inner { width: min(100%, 880px); }
+#game .title-screen .title-actions { width: 100%; gap: 6px; }
+#game .title-screen .title-actions button { min-height: var(--pg-button-min-height, 44px); }
+#game .pg-backup-reminder { display: flex; align-items: center; justify-content: center; gap: 4px; max-width: 100%; margin: 4px auto; font-size: var(--pg-menu-status-font-size, 12px); line-height: 1.3; }
+#game .pg-backup-reminder span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#game .pg-backup-reminder button { flex: none; min-height: 32px; padding: 2px 6px; }
+@media (max-width: 600px) and (min-height: 521px) {
+  #game .title-screen { align-items: stretch; }
+  #game .title-screen .title-inner { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 0 auto; max-height: 100%; overflow-y: auto; }
+  #game .title-screen .title-inner > * { flex: none; max-width: 100%; }
+  #game .title-screen h1 { order: 0; margin: 0; }
+  #game .title-screen #subtitleText { order: 1; margin: 0; }
+  #game .title-screen #startButton { order: 2; margin: 0; }
+  #game .title-screen .title-inner > .title-actions { order: 3; margin: 0; }
+  #game .title-screen .title-inner > .eyebrow, #game .title-screen .title-divider, #game .title-screen .title-copy { display: none; }
+}

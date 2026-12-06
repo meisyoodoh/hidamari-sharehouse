@@ -1,0 +1,208 @@
+/* 攻略メモの記録。 */
+.pg-stats { width:100%; border-collapse:collapse; table-layout:fixed; font-size:var(--pg-base-font-size,16px); }
+.pg-stats th, .pg-stats td { padding:.35em .6em; border-bottom:1px solid var(--pg-button-border,#94a3b8); overflow-wrap:anywhere; }
+.pg-stats th { text-align:left; }
+.pg-stats td { text-align:right; font-weight:700; }
+.pg-stats progress { display:block; width:100%; accent-color:var(--pg-primary-background,#1d4ed8); }
+.pg-map { display:flex; flex-direction:column; }
+.pg-map-legend { order:-1; margin:.4em 0; font-size:var(--pg-guide-small-font,14px); white-space:nowrap; overflow-x:auto; }
+.pg-map-route { margin:.8em 0; min-width:0; }
+.pg-map-name { margin:.25em 0; }
+.pg-map-current-route > .pg-map-name { color:var(--pg-guide-accent,#1d4ed8); text-decoration:underline; }
+.pg-map-flow { display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); gap:4px; align-items:stretch; }
+.pg-map-chapter, .pg-map-question, .pg-map-ending { min-width:0; padding:.35em .2em; border:1px solid var(--pg-button-border,#94a3b8); color:var(--pg-button-text,#172033); font-size:var(--pg-guide-small-font,14px); line-height:1.35; text-align:center; overflow-wrap:anywhere; }
+.pg-map-chapter, .pg-map-ending { border-radius:var(--pg-button-radius,9px); }
+.pg-map-question, .pg-map-ending { background:var(--pg-button-background,#fff); }
+.pg-map-chapter { background:linear-gradient(90deg,var(--pg-map-fill,#dbeafe) var(--\70 g-map-progress,0%),var(--pg-button-background,#fff) var(--\70 g-map-progress,0%)); }
+.pg-map-question { border-radius:50%; }
+.pg-map-question-title, .pg-map-question-marks { display:block; }
+.pg-map-question-marks { font-size:.85em; white-space:nowrap; }
+.pg-map-unread { grid-column:1 / -1; padding:.25em .4em; font-size:var(--pg-guide-small-font,14px); }
+.pg-map-current { outline:3px solid var(--pg-focus-color,#b45309); outline-offset:-3px; font-weight:700; }
+
+/* 前後ボタンを画像の左右に重ね、残りの操作と題名を下に置く。 */
+.pg-slideshow { position:fixed; inset:0; z-index:10000; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; box-sizing:border-box; padding:8px; gap:4px; overflow:hidden; background:var(--pg-base-navy,#142a42); color:var(--pg-slideshow-text,#fff); font-family:var(--pg-base-font,"Yu Gothic UI",Meiryo,sans-serif); }
+.pg-slideshow-image { display:block; flex:1 1 0; width:100%; min-height:0; object-fit:contain; cursor:pointer; }
+.pg-slideshow-caption, .pg-slideshow-status { flex:none; margin:0; text-align:center; line-height:1.3; }
+.pg-slideshow-caption { max-width:100%; max-height:2.6em; overflow:auto; overflow-wrap:anywhere; }
+.pg-slideshow-status:empty { display:none; }
+.pg-slideshow-controls { display:flex; flex:none; justify-content:center; gap:8px; }
+.pg-slideshow-controls button { min-width:44px; min-height:44px; padding:.4em 1em; border:1px solid var(--pg-button-border,#94a3b8); border-radius:var(--pg-button-radius,9px); background:var(--pg-button-background,#fff); color:var(--pg-button-text,#172033); font-weight:700; }
+.pg-slideshow-controls button:nth-child(-n+2) { position:absolute; top:50%; transform:translateY(-50%); background:var(--pg-panel-backdrop,#0f172acc); color:var(--pg-slideshow-text,#fff); }
+.pg-slideshow-controls button:first-child { left:8px; }
+.pg-slideshow-controls button:nth-child(2) { right:8px; }
+.pg-slideshow-controls button:focus-visible { outline:3px solid var(--pg-focus-color,#b45309); outline-offset:-3px; }
+@media (max-width:600px) { .pg-map-flow { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (forced-colors:active) {
+  .pg-map-chapter, .pg-map-question, .pg-map-ending { border:2px solid CanvasText; }
+  .pg-map-current { outline:3px solid Highlight; outline-offset:-3px; }
+  .pg-slideshow-controls button:nth-child(-n+2) { border:2px solid ButtonText; }
+}
+@media (prefers-reduced-motion:reduce) { .pg-slideshow-image { transition:none; animation:none; } }
+
+/* ---- 2026-11-16 利用者の指定 ---- */
+/* 上のボタンと「戻る」「次へ」: 背景の絵が透けて見える半透明。字は白い縁で読みやすさを保つ。 */
+#game .topbar .tools button,
+#game .dialogue .reader-actions .next-control,
+#game .dialogue .reader-actions #previousButton {
+  background: var(--pg-top-button-background, rgba(255,255,255,.34)); border-color: var(--pg-top-button-border, rgba(255,255,255,.75)); color: var(--pg-top-button-text, #0b1d2e);
+  -webkit-backdrop-filter: blur(var(--pg-reader-controls-blur, 2px)); backdrop-filter: blur(var(--pg-reader-controls-blur, 2px));
+  text-shadow: 1px 0 #fff, -1px 0 #fff, 0 1px #fff, 0 -1px #fff, 0 0 4px #fff, 0 0 6px #fff;
+}
+#game .topbar .tools button:hover,
+#game .dialogue .reader-actions .next-control:hover,
+#game .dialogue .reader-actions #previousButton:hover { background: var(--pg-top-button-hover, rgba(224,242,254,.72)); border-color: var(--pg-top-button-hover-border, #fff); }
+#game .topbar .tools button[aria-pressed="true"] { background: var(--pg-top-button-pressed, rgba(147,197,253,.72)); border-color: var(--pg-top-button-pressed-border, #1d4ed8); color: var(--pg-top-button-pressed-text, #0b1d2e); }
+#game .topbar .tools button:disabled { opacity: .55; }
+@media (forced-colors: active) { #game .topbar .tools button, #game .dialogue .reader-actions .next-control { background: ButtonFace; text-shadow: none; } }
+/* 話者の名前: 台詞と同じ大きさ（「見やすさ」の文字の大きさに連動）。 */
+#game #speaker { font-size: var(--pg-dialog-font, 24px); line-height: 1.4; padding: 3px 12px; }
+/* 住人と好感度: 立ち絵を縮めて左に出す。 */
+#residentsOverlay .resident-card.has-thumb { display: grid; grid-template-columns: var(--pg-resident-thumb-width, 96px) minmax(0,1fr); column-gap: 14px; align-content: start; }
+#residentsOverlay .resident-card.has-thumb > * { grid-column: 2; }
+#residentsOverlay .resident-card.has-thumb > .resident-thumb {
+  grid-column: 1; grid-row: 1 / span 4; align-self: start; width: var(--pg-resident-thumb-width, 96px); height: var(--pg-resident-thumb-height, 124px);
+  object-fit: cover; object-position: 50% 0; border-radius: var(--pg-resident-thumb-radius, 10px);
+  background: linear-gradient(180deg, var(--pg-resident-thumb-bg-top, #e0f2fe), var(--pg-resident-thumb-bg-bottom, #f1f5f9)); border: 1px solid var(--pg-panel-card-border, #cbd5e1);
+}
+#game .score-row > span:first-child { display: inline-flex; align-items: center; gap: 10px; }
+#game .score-thumb { width: var(--pg-score-thumb-size, 40px); height: var(--pg-score-thumb-size, 40px); object-fit: cover; object-position: 50% 0; border-radius: 50%; background: var(--pg-score-thumb-background, #e2e8f0); flex: none; }
+@media (max-width: 480px) {
+  #residentsOverlay .resident-card.has-thumb { grid-template-columns: var(--pg-resident-thumb-small-width, 64px) minmax(0,1fr); column-gap: 10px; }
+  #residentsOverlay .resident-card.has-thumb > .resident-thumb { width: var(--pg-resident-thumb-small-width, 64px); height: var(--pg-resident-thumb-small-height, 84px); }
+}
+/* 「手動」などの状態表示、「次へ」、ヒントの帯も、薄い色の付いた半透明にする（2026-11-17）。 */
+#game#game #modeStatus,
+#game#game .dialogue .reader-actions #nextButton,
+#game#game .dialogue .reader-actions #previousButton,
+#game#game .pg-hint-bar {
+  background: var(--pg-reader-controls-background, rgba(219,234,254,.38)); border-color: var(--pg-reader-controls-border, rgba(255,255,255,.75)); color: var(--pg-reader-controls-text, #0b1d2e);
+  -webkit-backdrop-filter: blur(var(--pg-reader-controls-blur, 2px)); backdrop-filter: blur(var(--pg-reader-controls-blur, 2px));
+  text-shadow: 1px 0 #fff, -1px 0 #fff, 0 1px #fff, 0 -1px #fff, 0 0 4px #fff, 0 0 6px #fff;
+}
+#game#game .dialogue .reader-actions #nextButton:hover,
+#game#game .dialogue .reader-actions #previousButton:hover { background: var(--pg-reader-controls-hover, rgba(191,219,254,.7)); }
+#game#game .pg-hint-bar .pg-hint-label { color: var(--pg-hint-label-color, #1e3a8a); }
+#game#game .pg-hint-bar .pg-hint-open, #game#game .pg-hint-bar .pg-hint-close {
+  background: var(--pg-hint-button-background, rgba(255,255,255,.4)); border-color: var(--pg-hint-button-border, rgba(255,255,255,.8)); color: var(--pg-hint-button-text, #0b1d2e); text-shadow: inherit;
+}
+@media (forced-colors: active) { #game#game #modeStatus, #game#game .pg-hint-bar, #game#game .dialogue .reader-actions #nextButton { background: Canvas; text-shadow: none; } }
+/* 進み具合の表示（この場面 n / m）も同じ半透明にする（2026-11-17）。 */
+#game#game .reader-progress {
+  background: var(--pg-reader-controls-background, rgba(219,234,254,.38)); border: 1px solid var(--pg-reader-controls-border, rgba(255,255,255,.75)); color: var(--pg-reader-controls-text, #0b1d2e);
+  -webkit-backdrop-filter: blur(var(--pg-reader-controls-blur, 2px)); backdrop-filter: blur(var(--pg-reader-controls-blur, 2px));
+  text-shadow: 1px 0 #fff, -1px 0 #fff, 0 1px #fff, 0 -1px #fff, 0 0 4px #fff, 0 0 6px #fff;
+}
+@media (forced-colors: active) { #game#game .reader-progress { background: Canvas; text-shadow: none; } }
+
+/* ---- 色付きのタグ（2026-11-17）: 種類ごとに色を決め、選択肢・住人・管理の各所で同じ色を使う ---- */
+#game .pg-tag, .pg-admin-panel .pg-tag {
+  display: inline-block; margin-inline-start: .5em; padding: .1em .55em; border: 1px solid transparent; border-radius: 999px;
+  font-size: .82em; font-weight: 700; line-height: 1.4; white-space: nowrap; text-shadow: none; vertical-align: middle;
+}
+#game#game .pg-tag-seen   { background: var(--pg-tag-seen-background, #e2e8f0); color: var(--pg-tag-seen-text, #334155); border-color: var(--pg-tag-seen-border, #94a3b8); }
+#game#game .pg-tag-last   { background: var(--pg-tag-last-background, #fde68a); color: var(--pg-tag-last-text, #713f12); border-color: var(--pg-tag-last-border, #d97706); }
+#game#game .pg-tag-new    { background: var(--pg-tag-new-background, #bbf7d0); color: var(--pg-tag-new-text, #14532d); border-color: var(--pg-tag-new-border, #16a34a); }
+#game#game .pg-tag-lover  { background: var(--pg-tag-lover-background, #fbcfe8); color: var(--pg-tag-lover-text, #831843); border-color: var(--pg-tag-lover-border, #db2777); }
+#game#game .pg-tag-friend { background: var(--pg-tag-friend-background, #bae6fd); color: var(--pg-tag-friend-text, #0c4a6e); border-color: var(--pg-tag-friend-border, #0284c7); }
+#game#game .pg-tag-open   { background: var(--pg-tag-open-background, #ddd6fe); color: var(--pg-tag-open-text, #4c1d95); border-color: var(--pg-tag-open-border, #7c3aed); }
+#game#game .pg-tag-done   { background: var(--pg-tag-done-background, #fed7aa); color: var(--pg-tag-done-text, #7c2d12); border-color: var(--pg-tag-done-border, #ea580c); }
+#game#game .pg-tag-up     { background: var(--pg-tag-up-background, #fecdd3); color: var(--pg-tag-up-text, #881337); border-color: var(--pg-tag-up-border, #e11d48); }
+#game#game .pg-tag-down   { background: var(--pg-tag-down-background, #c7d2fe); color: var(--pg-tag-down-text, #312e81); border-color: var(--pg-tag-down-border, #4f46e5); }
+#game#game .pg-tag-same   { background: var(--pg-tag-same-background, #f1f5f9); color: var(--pg-tag-same-text, #334155); border-color: var(--pg-tag-same-border, #64748b); }
+#residentsOverlay .resident-tags { margin: 4px 0 2px; display: flex; flex-wrap: wrap; gap: 4px; }
+#residentsOverlay .resident-tags .pg-tag { margin-inline-start: 0; }
+/* 選んだことのある選択肢: 灰色の半透明にして目立たなくする。 */
+#game#game .dialogue .choice.pg-choice-seen,
+#game#game .dialogue .choice.pg-choice-seen:disabled {
+  background-image: linear-gradient(var(--pg-seen-choice-overlay, rgba(255,255,255,.45)), var(--pg-seen-choice-overlay, rgba(255,255,255,.45))); background-color: var(--pg-choice-seen-background, rgba(71,85,105,.5)); border-color: var(--pg-seen-choice-border, rgba(71,85,105,.8)); color: var(--pg-choice-seen-color, #0f172a);
+}
+#game#game .dialogue .choice.pg-choice-seen:hover,
+#game#game .dialogue .choice.pg-choice-seen:focus-visible { background-image: linear-gradient(var(--pg-seen-choice-hover-overlay, rgba(255,255,255,.6)), var(--pg-seen-choice-hover-overlay, rgba(255,255,255,.6))); background-color: var(--pg-choice-seen-background, rgba(71,85,105,.5)); }
+@media (forced-colors: active) { #game#game .pg-tag { border-color: CanvasText; background: Canvas; color: CanvasText; } }
+
+/* ---- 管理タブ（2026-11-17） ---- */
+#game#game .topbar .tools #adminButton { background: var(--pg-admin-button-background, rgba(254,215,170,.55)); border-color: var(--pg-admin-button-border, #ea580c); }
+#game .pg-admin-title-button { display: block; margin: 14px auto 0; }
+.pg-admin-overlay { position: fixed; z-index: 1100; inset: 0; display: grid; place-items: center; padding: 16px; background: var(--pg-panel-backdrop, #0f172acc); font: 16px/1.6 var(--pg-base-font, "Yu Gothic UI", Meiryo, sans-serif); color: #172033; text-align: left; }
+.pg-admin-panel { box-sizing: border-box; width: min(100%, var(--pg-admin-panel-width, 860px)); max-height: calc(100dvh - 32px); overflow: auto; padding: 20px; border: 1px solid #cbd5e1; border-radius: 16px; background: #fff; box-shadow: 0 20px 60px #0006; }
+.pg-admin-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.pg-admin-head h2 { margin: 0; font-size: 22px; color: #15334d; letter-spacing: normal; }
+.pg-admin-panel button { box-sizing: border-box; min-height: 44px; padding: 8px 14px; border: 1px solid #94a3b8; border-radius: 9px; background: #fff; color: #172033; font: inherit; font-weight: 700; cursor: pointer; }
+.pg-admin-panel button:hover:not(:disabled) { background: #e0f2fe; }
+.pg-admin-panel button:disabled { opacity: .5; cursor: default; }
+.pg-admin-panel button:focus-visible, .pg-admin-output:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+.pg-admin-panel .pg-admin-primary { background: var(--pg-admin-primary-color, #1d4ed8); border-color: var(--pg-admin-primary-color, #1d4ed8); color: #fff; }
+.pg-admin-panel .pg-admin-primary:hover:not(:disabled) { background: #1e40af; }
+.pg-admin-panel .pg-admin-close { width: 44px; padding: 0; font-size: 26px; line-height: 1; }
+.pg-admin-state { margin: 10px 0; padding: 8px 12px; border-radius: 9px; background: #eff6ff; color: #17324d; font-weight: 700; }
+.pg-admin-sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; margin-bottom: 12px; }
+.pg-admin-sheet { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 9px; background: #f8fafc; }
+.pg-admin-sheet .pg-tag { margin-inline-start: 0; min-width: 4.6em; text-align: center; }
+.pg-admin-sheet-name { flex: 1 1 auto; font-weight: 700; }
+.pg-admin-sheet-rows { color: #475569; font-size: 13px; white-space: nowrap; }
+.pg-admin-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; }
+.pg-admin-chosen { color: #475569; font-size: 14px; }
+.pg-admin-output { box-sizing: border-box; width: 100%; min-height: 110px; max-height: 38dvh; overflow: auto; margin: 10px 0; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 9px; background: #f8fafc; color: #172033; font: 14px/1.6 "BIZ UDGothic", "Yu Gothic UI", Meiryo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pg-admin-output.pg-admin-bad { border-color: #dc2626; background: #fef2f2; }
+.pg-admin-note { margin: 8px 0 0; color: #475569; font-size: 13px; }
+
+/* 設定集（pg-settei.js） */
+.pg-settei { position:fixed; inset:0; z-index:10000; display:flex; flex-direction:column; box-sizing:border-box; padding:10px 12px; gap:8px; overflow:hidden; background:var(--pg-base-navy,#142a42); color:var(--pg-slideshow-text,#fff); font-family:var(--pg-base-font,"Yu Gothic UI",Meiryo,sans-serif); }
+.pg-settei [hidden] { display:none !important; }
+.pg-settei-head { display:flex; flex:none; align-items:center; justify-content:space-between; gap:8px; }
+.pg-settei-title { margin:0; font-size:1.25rem; }
+.pg-settei button { min-width:44px; min-height:44px; box-sizing:border-box; border:1px solid var(--pg-button-border,#94a3b8); border-radius:var(--pg-button-radius,9px); background:var(--pg-button-background,#fff); color:var(--pg-button-text,#172033); font:inherit; font-weight:700; cursor:pointer; }
+.pg-settei button:focus-visible { outline:3px solid var(--pg-focus-color,#b45309); outline-offset:2px; }
+.pg-settei-close, .pg-settei-controls button { padding:.4em 1em; }
+.pg-settei-tabs { display:flex; flex:none; flex-wrap:wrap; gap:6px; max-height:38vh; overflow:auto; padding:3px; }
+.pg-settei-tab { padding:.35em .8em; }
+.pg-settei-tab[aria-pressed="true"] { background:var(--pg-primary-background,#1d4ed8); color:var(--pg-primary-text,#fff); border-color:transparent; }
+.pg-settei-body { flex:1 1 0; min-height:0; overflow:auto; padding:3px; }
+.pg-settei-kind { margin:.6em 0 .4em; font-size:1.05rem; }
+.pg-settei-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(132px,1fr)); gap:8px; }
+.pg-settei .pg-settei-thumb { display:flex; flex-direction:column; align-items:stretch; gap:4px; padding:5px; text-align:center; }
+.pg-settei-thumb img { display:block; width:100%; aspect-ratio:3/4; object-fit:cover; object-position:top center; border-radius:5px; background:#e2e8f0; }
+.pg-settei-thumb.pg-settei-missing::before { content:""; display:block; width:100%; aspect-ratio:3/4; border-radius:5px; background:repeating-linear-gradient(45deg,#cbd5e1,#cbd5e1 8px,#e2e8f0 8px,#e2e8f0 16px); }
+.pg-settei-label { overflow-wrap:anywhere; line-height:1.25; }
+.pg-settei-empty { margin:1em 0; }
+.pg-settei-viewer { display:flex; flex:1 1 0; min-height:0; flex-direction:column; align-items:center; gap:4px; }
+.pg-settei-image { display:block; flex:1 1 0; min-height:0; max-width:100%; object-fit:contain; cursor:pointer; background:#e2e8f0; border-radius:6px; }
+.pg-settei-caption, .pg-settei-status { flex:none; margin:0; text-align:center; line-height:1.3; overflow-wrap:anywhere; }
+.pg-settei-status:empty { display:none; }
+.pg-settei-controls { display:flex; flex:none; flex-wrap:wrap; justify-content:center; gap:8px; }
+@media (forced-colors:active) { .pg-settei-tab[aria-pressed="true"] { border:3px solid Highlight; } }
+
+/* おまけの物語（pg-side.js） */
+.pg-side { position:fixed; inset:0; z-index:10000; display:flex; flex-direction:column; box-sizing:border-box; padding:0; gap:0; overflow:hidden; background:var(--pg-base-navy,#142a42); color:var(--pg-slideshow-text,#fff); font-family:var(--pg-base-font,"Yu Gothic UI",Meiryo,sans-serif); }
+.pg-side [hidden] { display:none !important; }
+.pg-side-head { position:relative; z-index:1; display:flex; flex:none; align-items:center; gap:8px; padding:6px 8px 14px; background:linear-gradient(rgba(11,28,48,.72),rgba(11,28,48,0)); text-shadow:0 1px 3px #0b1c30; }
+.pg-side-titles { flex:1 1 0; min-width:0; display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px; }
+.pg-side-title { margin:0; font-size:1.15rem; }
+.pg-side-chapter { font-size:.95rem; overflow-wrap:anywhere; }
+.pg-side button { min-width:44px; min-height:44px; box-sizing:border-box; padding:.4em 1em; border:1px solid var(--pg-button-border,#94a3b8); border-radius:var(--pg-button-radius,9px); background:var(--pg-button-background,#fff); color:var(--pg-button-text,#172033); font:inherit; font-weight:700; cursor:pointer; }
+.pg-side button:focus-visible { outline:3px solid var(--pg-focus-color,#b45309); outline-offset:2px; }
+.pg-side button:disabled { opacity:.45; cursor:default; }
+.pg-side-tool { flex:none; }
+.pg-side-reader { display:flex; flex:1 1 0; min-height:0; flex-direction:column; justify-content:flex-end; }
+/* 絵は画面いっぱい（縦横の最大）に出し、文と選択肢は本編と同じく半透明で重ねる。 */
+.pg-side-image { position:absolute; inset:0; z-index:0; display:block; width:100%; height:100%; object-fit:contain; background:#0b1a2b; }
+.pg-side-box { position:relative; z-index:1; flex:none; display:flex; flex-direction:column; gap:6px; max-height:62%; overflow:auto; padding:6px 8px; background:transparent; color:#102438; }
+.pg-side-speaker { margin:0; width:fit-content; max-width:100%; padding:3px 10px; border-radius:var(--pg-speaker-radius,10px); background:#702040; color:var(--pg-speaker-color,#fff); font-weight:700; text-shadow:0 1px 3px #391329; overflow-wrap:anywhere; }
+.pg-side-text { margin:0; min-height:3.2em; padding:8px 14px; border-radius:var(--pg-dialog-radius,5px); background:rgba(255,255,255,.5); font-size:1.15rem; font-weight:600; line-height:1.6; overflow-wrap:anywhere; text-shadow:0 0 3px #fff, 0 1px 2px #fff, 1px 0 2px #fff, -1px 0 2px #fff; }
+.pg-side-choices { display:grid; gap:6px; }
+.pg-side-choices:has(.pg-side-choice:nth-child(5)) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.pg-side .pg-side-choice { text-align:left; overflow-wrap:anywhere; background:var(--pg-choice-background,rgba(186,220,255,.6)); color:var(--pg-choice-text,#172033); border-color:rgba(255,255,255,.75); text-shadow:0 0 3px #fff, 0 1px 2px #fff, 1px 0 2px #fff, -1px 0 2px #fff; }
+.pg-side .pg-side-choice:hover { background:var(--pg-choice-hover,rgba(186,230,253,.78)); }
+.pg-side .pg-side-step { opacity:.92; }
+.pg-side-controls { display:flex; justify-content:flex-end; gap:8px; }
+.pg-side .pg-side-next { min-width:7em; background:var(--pg-primary-background,#1d4ed8); color:var(--pg-primary-text,#fff); border-color:transparent; }
+.pg-side-end { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.pg-side-end-text { flex:1 1 100%; margin:0; padding:6px 14px; border-radius:5px; background:rgba(255,255,255,.5); font-weight:700; text-shadow:0 0 3px #fff, 0 1px 2px #fff; }
+.pg-side-list { flex:1 1 0; min-height:0; overflow:auto; padding:3px 10px 8px; }
+.pg-side-about { margin:.2em 0 .6em; line-height:1.5; }
+.pg-side-list-top, .pg-side-chapters { display:flex; flex-wrap:wrap; gap:8px; }
+.pg-side-group { margin:.8em 0 .4em; font-size:1.05rem; }
+/* 縦長の画面では、絵を上へ寄せて、下の文や選択肢と重なる所を減らす。 */
+@media (orientation:portrait) { .pg-side-image { top:56px; height:calc(100% - 56px); object-position:center top; } }
+@media (forced-colors:active) { .pg-side .pg-side-next { border:3px solid Highlight; } }

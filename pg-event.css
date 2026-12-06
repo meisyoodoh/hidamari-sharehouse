@@ -1,0 +1,37 @@
+/* イベント画像が有効なときだけ、背景として全面に表示する。 */
+#game #eventFrame { display: none; }
+#game.pg-event-on #eventFrame {
+  display: block; position: absolute; inset: 0; width: 100%; height: 100%;
+  transform: none; border: 0; box-shadow: none; background: var(--pg-base-navy, #142a42);
+  z-index: 2; pointer-events: none; animation: none; transition: none;
+}
+#game.pg-event-on #eventImage {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  background: var(--pg-base-navy, #142a42); animation: none; transition: none;
+}
+#game.pg-event-on .stage, #game.pg-event-on .background-shade { visibility: hidden; }
+#game.pg-event-on .background, #game.pg-event-on .dialogue,
+#game.pg-event-on .dialogue *, #game.pg-event-on .topbar *,
+#game.pg-event-on .pg-event-toggle { animation: none; transition: none; }
+#game.pg-event-on .topbar {
+  top: 6px; left: 8px; right: 8px; padding: 4px 8px; min-height: var(--pg-event-header-height, 53px);
+  border-radius: 6px; background: var(--pg-event-header-background, rgba(250,253,255,.18));
+  color: var(--pg-event-header-text, #15334d); text-shadow: 0 0 3px #fff, 0 1px 2px #fff;
+  animation: none; transition: none;
+}
+#game.pg-event-on .brand { color: var(--pg-event-header-text, #15334d); text-shadow: 0 0 3px #fff, 0 1px 2px #fff; }
+#game.pg-event-on .brand span:first-child { display: none; }
+#game.pg-event-on #sceneLabel::before { content: attr(data-pg-event-prefix); }
+#game .pg-event-toggle {
+  position: absolute; z-index: 6; top: 72px; right: 5vw;
+  min-height: 34px; padding: var(--pg-image-toggle-padding, 5px 9px); border: 1px solid var(--pg-image-toggle-border, #94a3b8);
+  border-radius: var(--pg-image-toggle-radius, 9px); background: var(--pg-image-button-background, #fff); color: var(--pg-image-button-text, #172033);
+  font: 700 12px/1.4 'Yu Gothic UI', Meiryo, sans-serif;
+}
+#game .pg-event-toggle:hover { background: var(--pg-image-button-hover, #e0f2fe); }
+#game.pg-event-image-only .topbar, #game.pg-event-image-only .dialogue,
+#game.pg-event-image-only #autoWarning, #game.pg-event-image-only #saveNotice { visibility: hidden; pointer-events: none; }
+@media (max-width: 600px) {
+  #game.pg-event-on .topbar { min-height: 0; }
+  #game .pg-event-toggle { top: 70px; min-height: 32px; padding: 4px 6px; }
+}

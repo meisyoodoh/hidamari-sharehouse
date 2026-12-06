@@ -1,0 +1,140 @@
+/* 読書画面の値は後続の調整画面から上書きできる。 */
+#game {
+  --pg-dialog-font: 24px;
+  --pg-dialog-alpha: .22;
+  font-family: var(--pg-base-font, "Yu Gothic UI", Meiryo, sans-serif);
+  color: #172033;
+  background: var(--pg-base-navy, #142a42);
+}
+#game .background-shade {
+  background: linear-gradient(180deg, var(--pg-shade-top, rgba(20,42,66,.35)), transparent 35%, var(--pg-shade-middle, rgba(20,42,66,.12)) 70%, var(--pg-shade-bottom, rgba(20,42,66,.28)));
+}
+#game .topbar {
+  padding: 10px 20px;
+  gap: 12px;
+  align-items: flex-start;
+  background: linear-gradient(180deg, rgba(20,42,66,.92), rgba(20,42,66,.50));
+}
+#game .brand { min-width: 0; gap: 3px; color: var(--pg-topbar-text, #fff); font-size: 10px; letter-spacing: .15em; text-shadow: 0 1px 3px #142a42; }
+#game .brand span + span { font-size: 18px; font-weight: 700; letter-spacing: normal; opacity: 1; overflow-wrap: anywhere; }
+#game .tools { min-width: 0; gap: 6px; }
+#game .tools button,
+#game .dialogue .choice,
+#game .dialogue .next-control,
+#game .title-screen button,
+#game .ending-screen button {
+  max-width: 100%; min-height: var(--pg-button-min-height, 44px); padding: 6px 14px;
+  border: 1px solid var(--pg-button-border, #94a3b8); border-radius: var(--pg-button-radius, 9px);
+  font-family: var(--pg-base-font, "Yu Gothic UI", Meiryo, sans-serif);
+  font-size: var(--pg-button-font-size, 14px); font-weight: 700; line-height: 1.4; letter-spacing: normal;
+}
+#game .tools button,
+#game .dialogue .next-control,
+#game .title-screen button,
+#game .ending-screen button { background: var(--pg-button-background, #fff); color: var(--pg-button-text, #172033); }
+#game .tools button:hover,
+#game .dialogue .next-control:hover,
+#game .title-screen button:hover,
+#game .ending-screen button:hover { background: var(--pg-button-hover, #e0f2fe); border-color: #94a3b8; }
+#game .tools button[aria-pressed="true"] { background: #dbeafe; color: #15334d; border-color: #94a3b8; }
+#game .stage .portrait {
+  background: transparent; border: 0; border-radius: 14px; box-shadow: none;
+  filter: brightness(var(--pg-portrait-dim, .72)) drop-shadow(var(--pg-portrait-shadow, 0 10px 15px #10263a88));
+}
+#game .stage .portrait.active { filter: brightness(1) drop-shadow(var(--pg-portrait-shadow, 0 10px 15px #10263a88)); }
+#game .dialogue {
+  bottom: 6px; left: 50%; width: var(--pg-dialog-width, 90vw); max-width: 100%; min-height: 0;
+  max-height: calc(100dvh - 12px); padding: 0 0 50px;
+  border: 0; border-radius: 0; background: transparent; box-shadow: none;
+  overflow: visible; color: #102438;
+}
+#game .dialogue-header { display: block; margin-bottom: 4px; }
+#game #speaker {
+  display: block; width: fit-content; max-width: 100%; min-height: 29px;
+  padding: 3px 10px; border-radius: var(--pg-speaker-radius, 10px); background: #702040;
+  color: var(--pg-speaker-color, #fff); font-family: var(--pg-base-font, "Yu Gothic UI", Meiryo, sans-serif);
+  font-size: var(--pg-speaker-font-size, 15px); font-weight: 700; line-height: 1.5; letter-spacing: normal;
+  text-shadow: 0 1px 3px #391329; overflow-wrap: anywhere;
+}
+#game #speaker:empty { display: none; }
+#game #lineHint {
+  position: absolute; z-index: 1; bottom: 14px; left: 10px;
+  max-width: calc(100% - 120px); color: #18324b; font-size: 12px;
+  letter-spacing: normal; background: #fff; border-radius: 3px; padding: 0 4px; text-shadow: 0 0 3px #fff, 0 1px 2px #fff;
+}
+#game #dialogueText {
+  margin: 0; min-height: 88px; max-height: 25dvh; overflow: auto;
+  padding: 8px 14px; border: 0; border-radius: var(--pg-dialog-radius, 5px);
+  color: #102438;
+  font-family: "Yu Gothic UI", Meiryo, sans-serif; font-size: var(--pg-dialog-font);
+  font-weight: 600; line-height: 1.5; letter-spacing: normal; overflow-wrap: anywhere;
+  text-shadow: 0 0 3px #fff, 0 1px 2px #fff, 1px 0 2px #fff, -1px 0 2px #fff;
+}
+#game .dialogue .choices { margin: 4px 0 0; max-height: 28dvh; overflow-y: auto; gap: 6px; }
+#game .dialogue .choices:has(.choice:nth-child(5)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#game .dialogue .choice { width: 100%; text-align: left; overflow-wrap: anywhere; }
+#game .dialogue .choice::before { content: none; }
+#game .dialogue .next-control { position: absolute; right: 6px; bottom: 3px; margin: 0; }
+#game .dialogue .next-control span { color: inherit; }
+#game .dialogue.has-choices { max-height: calc(100dvh - 12px); overflow: visible; }
+#game .dialogue.has-choices #dialogueText { max-height: 15dvh; }
+#game .screen { padding: 20px; }
+#game .title-screen { background: linear-gradient(115deg, var(--pg-title-shade-dark, rgba(20,42,66,.9)), var(--pg-title-shade-light, rgba(20,42,66,.55))), var(--title-background,#142a42) center/cover; }
+#game .ending-screen { background: var(--pg-ending-background, rgba(20,42,66,.96)); }
+#game .title-inner, #game .ending-inner { margin: auto; color: #fff; }
+#game .title-screen .eyebrow, #game .ending-screen .eyebrow { color: #dbeafe; letter-spacing: .15em; }
+#game .title-screen h1, #game .title-screen #subtitleText,
+#game .title-screen .title-copy, #game .ending-inner h2, #game .ending-message { font-family: var(--pg-base-font, "Yu Gothic UI", Meiryo, sans-serif); }
+#game .title-divider { background: #dbeafe; }
+#game .title-screen .primary-button, #game .ending-screen .primary-button { background: var(--pg-primary-background, #1d4ed8); color: var(--pg-primary-text, #fff); border-color: var(--pg-primary-background, #1d4ed8); }
+#game .title-screen .primary-button:hover, #game .ending-screen .primary-button:hover { background: var(--pg-primary-hover, #1e40af); }
+#game :focus-visible { outline: var(--pg-focus-width, 3px) solid var(--pg-focus-color, #b45309); outline-offset: 3px; }
+#game .dialogue:focus-visible { outline: 2px solid #2263b5; outline-offset: -2px; }
+@media (max-width: 600px) {
+  #game .topbar { padding: 6px 8px; gap: 6px; flex-wrap: wrap; }
+  #game .brand { flex: 1 1 100%; flex-direction: row; align-items: baseline; gap: 8px; }
+  #game .brand span + span { font-size: 14px; }
+  #game .tools { flex: 1 1 100%; justify-content: flex-start; }
+  #game .tools button { padding: 5px 8px; font-size: 12px; }
+  #game .dialogue { width: 90vw; bottom: 4px; }
+  #game #dialogueText { padding: 8px 10px; }
+  #game .screen { padding: 12px; }
+  #game .title-inner { padding: 16px 4px; }
+  #game .title-actions { gap: 6px; }
+  #game .title-screen button, #game .ending-screen button { min-width: 0; }
+}
+@media (max-height: 500px) {
+  #game #dialogueText { min-height: 0; max-height: 22dvh; }
+  #game .dialogue.has-choices #dialogueText { max-height: 12dvh; }
+  #game .dialogue .choices { max-height: 24dvh; }
+}
+
+/* 選択肢は通常のボタンと独立して調整できる。 */
+#game .dialogue .choice { background: var(--pg-choice-background, rgba(186,220,255,.6)); color: var(--pg-choice-text, #172033); border-color: rgba(255,255,255,.75); text-shadow: 0 0 3px #fff, 0 1px 2px #fff, 1px 0 2px #fff, -1px 0 2px #fff; }
+#game .dialogue .choice:hover { background: var(--pg-choice-hover, rgba(186,230,253,.78)); border-color: #94a3b8; }
+
+
+#game .ending-screen { align-items: stretch; overflow: hidden; }
+#game .ending-inner { display: flex; flex-direction: column; align-items: center; gap: 4px; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 2px 4px; }
+#game .ending-inner > * { flex: none; max-width: 100%; }
+#game .ending-inner > .eyebrow, #game .ending-inner > h2, #game .ending-inner > p { margin: 0; }
+#game .ending-inner > h2 { line-height: 1.2; }
+#game .ending-message { line-height: 1.35; }
+#game .ending-inner > #endingFullAutoButton { order: 1; }
+#game .ending-inner > #carryButton { order: 2; margin-top: 0; }
+#game .ending-inner > #retryButton { order: 3; }
+#game .ending-inner > #endingScores { order: 4; }
+#game .ending-inner > .title-actions { order: 5; }
+#game .ending-inner > .pg-guide-ending-tips { order: 6; }
+#game .ending-scores { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 12px; margin: 4px 0; }
+#game .ending-scores .score-row { padding: 3px 4px; }
+@media (max-width: 600px), (max-height: 500px) {
+  #game .ending-screen { padding: 8px; }
+  #game .ending-inner { margin: 0 auto; }
+  #game .ending-inner > p { line-height: 1.25; }
+  #game .ending-inner > .eyebrow { font-size: var(--pg-guide-small-font, 14px); }
+}
+
+@media (max-width: 600px), (max-height: 500px) {
+  #game .ending-inner > #endingMessage, #game .ending-inner > #endingAdvice { max-height: 3.75em; overflow: auto; overscroll-behavior: contain; }
+}

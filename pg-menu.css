@@ -1,0 +1,126 @@
+/* 狭い幅では操作をメニューにまとめる。 */
+#menuButton { display:none; }
+.more-tools { display:contents; }
+#modeStatus { color:var(--pg-menu-status-color, #102438); background:var(--pg-menu-status-background, rgba(250,253,255,.85)); border-radius:var(--pg-menu-radius, 6px); padding:var(--pg-menu-status-padding, 4px); font-size:var(--pg-menu-status-font-size, 12px); }
+@media (max-width:1099px) {
+  #game .tools { overflow:visible; flex-wrap:wrap; }
+  #menuButton { display:inline-flex; }
+  .more-tools { display:none; position:absolute; right:var(--pg-menu-offset, 8px); top:100%; z-index:20; padding:var(--pg-menu-padding, 8px); background:var(--pg-menu-background, #fff); border:1px solid var(--pg-menu-border, #94a3b8); border-radius:var(--pg-menu-radius, 6px); max-height:70dvh; overflow:auto; }
+  .more-tools.open { display:grid; gap:var(--pg-menu-gap, 4px); }
+}
+
+
+#game #modeStatus { display: inline-flex; align-items: center; flex: none; border: 1px solid var(--pg-menu-border, #94a3b8); font-weight: 700; white-space: nowrap; }
+@media (max-width: 1499px) {
+  #game #menuButton { display: inline-flex; align-items: center; }
+  #game .more-tools { display: none; position: fixed; top: 68px; right: var(--pg-menu-offset, 8px); z-index: 20; padding: var(--pg-menu-padding, 8px); background: var(--pg-menu-background, #fff); border: 1px solid var(--pg-menu-border, #94a3b8); border-radius: var(--pg-menu-radius, 6px); max-height: calc(100dvh - 76px); overflow: auto; }
+  #game .more-tools.open { display: grid; gap: var(--pg-menu-gap, 4px); }
+  #game .brand { flex: 1 1 180px; min-width: 0; }
+  #game .tools { flex: 0 1 auto; }
+}
+@media (max-width: 600px), (max-height: 500px) {
+  #game .brand { flex: none; }
+  #game .tools { flex: none; }
+  #game .more-tools { top: 72px; max-height: calc(100dvh - 80px); }
+  #game.pg-event-on .tools button { min-height: 36px; height: 36px; }
+}
+
+/* 細い明暗の二重縁。スクロールやクリップのある親でも枠が残る。 */
+#game :is(button, select, textarea, input, summary, [tabindex]):focus-visible,
+.pg-view-overlay :is(button, select, textarea, input, summary, [tabindex]):focus-visible,
+.house-extras-overlay :is(button, select, textarea, input, summary, [tabindex]):focus-visible,
+.hm-overlay :is(button, select, textarea, input, summary, [tabindex]):focus-visible,
+.house-save-overlay :is(button, select, textarea, input, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--pg-focus-color, #b45309); outline-offset: -3px;
+  box-shadow: inset 0 0 0 5px #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  #game *, .pg-view-overlay *, .house-extras-overlay *, .hm-overlay *, .house-save-overlay * {
+    animation-duration: .001ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important; scroll-behavior: auto !important;
+  }
+}
+@media (forced-colors: active) {
+  #game :focus-visible, .pg-view-overlay :focus-visible, .house-extras-overlay :focus-visible,
+  .hm-overlay :focus-visible, .house-save-overlay :focus-visible { outline: 3px solid Highlight !important; outline-offset: -3px; }
+  #game .dialogue .choice { background-image: none !important; border: 2px solid ButtonText; }
+  #game .dialogue .choice.pg-choice-seen { border-style: dashed; }
+  #game #dialogueText, #game #speaker, #game .reader-progress, #game.pg-event-on .brand { text-shadow: none; }
+}
+@media (max-width: 640px) {
+  #game .more-tools { max-width: calc(100vw - 16px); box-sizing: border-box; }
+}
+
+/* 高さの低い画面。通常サイズの規則は変えない。 */
+@media (max-height: 520px) {
+  #game:has(#titleScreen:not([hidden])) .title-screen,
+  #game:has(#endingScreen:not([hidden])) .ending-screen { padding: 8px; }
+  #game .title-screen { align-items: stretch; overflow: hidden; }
+  #game .title-inner {
+    box-sizing: border-box; display: flex; flex-direction: column; align-items: center;
+    gap: 4px; margin: 0 auto; padding: 4px; max-height: calc(100dvh - 16px);
+    overflow-y: auto; overscroll-behavior: contain;
+  }
+  #game .title-inner > * { flex: none; max-width: 100%; }
+  #game .title-inner > .eyebrow, #game .title-divider,
+  #game .title-copy, #game .keyboard-note { display: none; }
+  #game .title-screen h1 { order: 0; margin: 0; font-size: min(var(--pg-title-heading-size, 28px), 24px); line-height: 1.2; }
+  #game .title-screen #subtitleText { order: 1; margin: 0; font-size: 14px; line-height: 1.3; }
+  #game #titleCollection { order: 2; margin: 0; line-height: 1.3; }
+  #game #startButton { order: 3; margin: 0; }
+  #game #titleCarry { order: 4; margin: 0; }
+  #game #titleCarryToggle { order: 5; }
+  #game #titleGuideButton { order: 6; }
+  #game .title-inner > .title-actions { order: 7; margin: 0; gap: 4px; }
+  #game .title-inner > .pg-title-backup { order: 8; margin: 0; }
+  #game .ending-inner > #carryButton { order: -1; }
+  #game .ending-inner > #endingMessage, #game .ending-inner > #endingAdvice { max-height: 2.7em; }
+  #game .more-tools { box-sizing: border-box; top: 72px; max-height: calc(100dvh - 80px); overflow-y: auto; }
+  #game .more-tools.open { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #game .more-tools button { min-width: 0; white-space: normal; }
+  #game .dialogue, #game .dialogue.has-choices,
+  #game.pg-event-on .dialogue, #game.pg-event-on .dialogue.has-choices {
+    max-height: calc(100dvh - 110px); overflow: visible;
+  }
+  #game #dialogueText, #game .dialogue.has-choices #dialogueText {
+    font-size: clamp(15px, calc(var(--pg-dialog-font, 24px) * .375 + 7.5px), 18px);
+    line-height: 1.5; min-height: calc(3em + 12px); max-height: 25dvh;
+  }
+  #game .dialogue .choices:has(.choice:nth-child(5)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #game .dialogue .choices { max-height: 40dvh; overflow-y: auto; overscroll-behavior: contain; }
+  #game .pg-hint-bar { width: fit-content; max-width: 100%; }
+  #game .pg-hint-bar:not(:has(.pg-hint-text[aria-expanded="true"])) .pg-hint-label,
+  #game .pg-hint-bar:not(:has(.pg-hint-text[aria-expanded="true"])) .pg-hint-open,
+  #game .pg-hint-bar:not(:has(.pg-hint-text[aria-expanded="true"])) .pg-hint-close { display: none; }
+  #game .pg-hint-bar:not(:has(.pg-hint-text[aria-expanded="true"])) .pg-hint-text { font-size: 0; }
+  #game .pg-hint-bar:not(:has(.pg-hint-text[aria-expanded="true"])) .pg-hint-text::before {
+    content: var(--pg-short-hint-label, "ヒント"); font-size: var(--pg-guide-small-font, 14px);
+  }
+  #game .pg-hint-bar:has(.pg-hint-text[aria-expanded="true"]) { width: 100%; box-sizing: border-box; }
+  #game .pg-guide-header { flex: none; position: sticky; top: 0; z-index: 1; background: var(--pg-panel-background, #fff); }
+  #game .pg-guide-body { overflow: auto; min-height: 0; }
+  #residentsOverlay .panel-head { position: sticky; top: -22px; z-index: 1; background: var(--pg-panel-background, #fff); }
+  .house-extras-overlay .house-extras-header, .hm-overlay .hm-header,
+  .house-save-overlay .house-save-header { flex: none; position: sticky; top: 0; z-index: 2; }
+}
+
+/* 320px の幅で操作帯を２行以内に配置する。 */
+@media (max-width: 340px) and (min-height: 521px) {
+  #game .topbar, #game.pg-event-on .topbar { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 3px; }
+  #game .brand, #game.pg-event-on .brand { flex: 0 1 auto; max-width: 90px; gap: 3px; }
+  #game .brand span:first-child { font-size: 8px; }
+  #game .brand span + span { font-size: 10px; }
+  #game .tools, #game.pg-event-on .tools { display: contents; }
+  #game #modeStatus { font-size: 10px; padding: 2px; }
+  #game .tools button, #game.pg-event-on .tools button { min-height: 30px; height: 30px; padding: 2px 4px; font-size: 10px; }
+  #game .more-tools button, #game.pg-event-on .more-tools button { min-height: 44px; height: auto; }
+}
+
+/* 無効な項目は斜線枠と状態表示でも区別する。 */
+#game .more-tools button:disabled { opacity: 1; color: var(--pg-panel-secondary-text, #475569); background: var(--pg-panel-meter-background, #e2e8f0); border: 1px dashed var(--pg-menu-border, #94a3b8); cursor: not-allowed; }
+#game .more-tools button:disabled::after { content: "（使えない）"; display: block; font-size: var(--pg-menu-status-font-size, 12px); }
+@media (forced-colors: active) { #game .more-tools button:disabled { color: GrayText; border: 1px dashed GrayText; } }
+/* メニューの項目が増えても画面に収まるよう、狭い画面では列を増やす。 */
+@media (max-width: 340px) and (min-height: 521px) { #game .more-tools.open { grid-template-columns: repeat(2, minmax(0, 1fr)); } #game .more-tools button { min-width: 0; white-space: normal; } }
+/* 2026-11-22: メニューの項目が 14 個に増えた（実績・住人ノート）。スマホの幅では 2 列にして、送らなくても全部が画面に入るようにする。 */
+@media (max-width: 600px) and (min-height: 521px) { #game .more-tools.open { grid-template-columns: repeat(2, minmax(0, 1fr)); } #game .more-tools button { min-width: 0; white-space: normal; } }

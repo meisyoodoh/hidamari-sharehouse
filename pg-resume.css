@@ -1,0 +1,65 @@
+/* つづきからの「前回まで」：題名画面の要約と、再開した直後の小さなカード。
+   カードは上の帯のすぐ下・右寄せ（実績の知らせ＝中央、きずな＝会話枠の左上とは別の場所）。会話の枠やボタンには重ねない。 */
+
+/* ---- 題名画面：いちばん新しい記録の要約（「前回の続き」などのボタンのすぐ下） ---- */
+#game .pg-resume-summary {
+  box-sizing: border-box; width: fit-content; max-width: min(560px, 100%); margin: 10px auto 0; padding: 8px 14px;
+  border: 1px solid var(--pg-resume-summary-border, rgba(255,255,255,.45)); border-radius: 12px;
+  background: var(--pg-resume-summary-background, rgba(16,24,40,.62)); color: var(--pg-resume-summary-color, #ffffff);
+  font-family: var(--pg-base-font, "Yu Gothic UI", Meiryo, sans-serif); font-size: var(--pg-resume-font-size, 14px);
+  line-height: 1.45; text-align: left; overflow-wrap: anywhere;
+}
+#game .pg-resume-summary[hidden], #game .pg-resume-card[hidden] { display: none; }
+#game .pg-resume-summary p, #game .pg-resume-card p { margin: 0; }
+#game .pg-resume-summary-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+#game .pg-resume-heading { font-weight: 700; }
+#game .pg-resume-source {
+  padding: 0 8px; border: 1px solid currentColor; border-radius: 999px;
+  font-size: .86em; font-weight: 700; white-space: nowrap;
+}
+#game .pg-resume-place { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-weight: 700; }
+#game .pg-resume-progress { font-size: .9em; font-weight: 400; opacity: .92; }
+#game .pg-resume-last { opacity: .95; }
+#game .pg-resume-saved { font-size: .9em; opacity: .9; }
+@media (max-height: 520px) {
+  #game .title-inner > .pg-resume-summary { order: 7; margin-top: 0; padding: 4px 10px; }
+}
+@media (max-width: 600px) and (min-height: 521px) {
+  #game .title-screen .title-inner > .pg-resume-summary { order: 3; margin-top: 2px; }
+}
+
+/* ---- 会話画面：再開した直後の「前回まで」 ---- */
+#game .pg-resume-card {
+  position: absolute; z-index: 4; top: 64px; right: max(12px, env(safe-area-inset-right, 0px));
+  box-sizing: border-box; width: min(380px, calc(100% - 24px)); max-height: 46%;
+  display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; overflow-y: auto; overscroll-behavior: contain;
+  border: 1px solid var(--pg-resume-border, #94a3b8); border-left: 5px solid var(--pg-resume-accent, #1d4ed8); border-radius: 12px;
+  background: var(--pg-resume-background, rgba(250,253,255,.94)); color: var(--pg-resume-color, #102438);
+  box-shadow: 0 4px 14px #2224;
+  font-family: var(--pg-base-font, "Yu Gothic UI", Meiryo, sans-serif); font-size: var(--pg-resume-font-size, 14px);
+  line-height: 1.45; text-align: left; overflow-wrap: anywhere; cursor: pointer;
+  animation: pg-resume-in .25s ease-out;
+}
+#game .pg-resume-card-head { display: flex; align-items: center; gap: 8px; }
+#game .pg-resume-card-head .pg-resume-heading { color: var(--pg-resume-accent, #1d4ed8); font-size: 1.08em; white-space: nowrap; }
+#game .pg-resume-card-saved { flex: 1; min-width: 0; font-size: .88em; opacity: .85; }
+#game .pg-resume-close {
+  flex: none; min-width: 32px; min-height: 32px; padding: 0; border: 1px solid var(--pg-resume-border, #94a3b8); border-radius: 8px;
+  background: transparent; color: inherit; font-size: 1.1em; line-height: 1; cursor: pointer;
+}
+#game .pg-resume-close:hover { background: #1d4ed81a; }
+#game .pg-resume-block { display: flex; flex-direction: column; gap: 2px; }
+#game .pg-resume-label { color: var(--pg-resume-accent, #1d4ed8); font-size: .82em; font-weight: 700; }
+#game .pg-resume-chapters, #game .pg-resume-lines, #game .pg-resume-answers { margin: 0; padding: 0; list-style: none; }
+#game .pg-resume-chapters { display: flex; flex-wrap: wrap; gap: 2px 6px; }
+#game .pg-resume-chapters li + li::before { content: "›"; margin-right: 6px; opacity: .6; }
+#game .pg-resume-lines li, #game .pg-resume-answers li { padding-left: .9em; text-indent: -.9em; }
+#game .pg-resume-lines li::before { content: "・"; margin-right: -.1em; opacity: .6; }
+#game .pg-resume-answers li::before { content: "✓"; margin-right: .2em; color: var(--pg-resume-accent, #1d4ed8); }
+#game .pg-resume-hint { font-size: .82em; opacity: .75; text-align: right; }
+@keyframes pg-resume-in { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 480px) {
+  #game .pg-resume-card { right: 8px; width: calc(100% - 16px); padding: 8px 10px; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { #game .pg-resume-card { animation: none; } }
+@media (forced-colors: active) { #game .pg-resume-card, #game .pg-resume-summary { border-color: CanvasText; } }

@@ -1,0 +1,30 @@
+.house-save-overlay { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(17, 19, 29, .72); box-sizing: border-box; }
+.house-save-overlay *, .house-save-overlay *::before, .house-save-overlay *::after { box-sizing: border-box; }
+.house-save-panel { width: min(42rem, 100%); max-height: min(85vh, 48rem); max-height: min(85dvh, 48rem); display: flex; flex-direction: column; overflow: hidden; background: #fffaf6; color: #302336; border: 1px solid #d6bed0; border-radius: 1rem; box-shadow: 0 1rem 3rem #0006; font: var(--pg-base-font-size, 16px)/1.55 sans-serif; }
+.house-save-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.2rem; border-bottom: 1px solid #decfdc; }
+.house-save-heading { margin: 0; font-size: 1.25rem; }
+.house-save-content { padding: 1rem 1.2rem 1.4rem; overflow-y: auto; overscroll-behavior: contain; }
+.house-save-note { margin: 0 0 .7rem; color: #594b59; font-size: .9rem; }
+.house-save-status { position: sticky; top: -1rem; z-index: 3; margin: 0 0 .7rem; padding: .45rem .55rem; border-radius: .4rem; background: #fff3e9; color: #713052; font-weight: bold; overflow-wrap: anywhere; }
+.house-save-status:empty { display: none; }
+.house-save-slots { display: grid; gap: .7rem; }
+.house-save-slot { padding: .8rem; border: 1px solid #e4d5df; border-radius: .65rem; background: #f5edf2; overflow-wrap: anywhere; }
+.house-save-slot-title { margin: 0; font-size: 1rem; color: #69415e; }
+.house-save-details { margin: .2rem 0 .6rem; }
+.house-save-actions, .house-save-transfer { display: flex; flex-wrap: wrap; gap: .5rem; }
+.house-save-transfer { margin-top: 1rem; }
+.house-save-button { min-height: 2.75rem; padding: .5rem .9rem; border: 1px solid #765273; border-radius: .55rem; color: #fff; background: #684365; cursor: pointer; font: inherit; }
+.house-save-button:disabled { opacity: .5; cursor: not-allowed; }
+.house-save-button:focus-visible { outline: 3px solid #17629b; outline-offset: 2px; }
+.house-save-error { color: #8b2430; font-weight: bold; }
+.house-save-warning { color: #822d1d; font-weight: bold; overflow-wrap: anywhere; }
+.house-save-auto, .house-save-recovery { margin-top: 1rem; }
+.house-save-recovery { padding: .8rem; border: 1px solid #d6bed0; border-radius: .65rem; }
+.house-save-recovery-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .5rem; overflow-wrap: anywhere; }
+.house-save-migration { flex-basis: 100%; }
+.house-save-migration-slot { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .5rem; padding: .65rem; border: 1px solid #d6bed0; border-radius: .5rem; }
+.house-save-migration-slot strong, .house-save-migration-slot p { flex-basis: 100%; margin: 0; }
+.house-save-migration-label { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.house-save-select { min-height: 2.75rem; padding: .45rem; color: #302336; background: #fff; border: 1px solid #765273; border-radius: .4rem; font: inherit; }
+.house-save-select:focus-visible { outline: 3px solid #17629b; outline-offset: 2px; }
+@media (max-width: 480px) { .house-save-overlay { padding: .5rem; } .house-save-panel { max-height: 92vh; max-height: 92dvh; } .house-save-header, .house-save-content { padding-left: .85rem; padding-right: .85rem; } }

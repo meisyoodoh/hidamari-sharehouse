@@ -1,0 +1,116 @@
+/* パネル専用。既存の style.css / extras.css / memories.css / save-ui.css の後で読み込む。 */
+#residentsOverlay.overlay, .house-extras-overlay.house-extras-overlay,
+.hm-overlay.hm-overlay, .house-save-overlay.house-save-overlay {
+  background: var(--pg-panel-backdrop, #0f172acc);
+  padding: var(--pg-panel-outer-padding, 20px);
+  font-family: var(--pg-base-font, "Yu Gothic UI", Meiryo, sans-serif);
+  line-height: var(--pg-base-line-height, 1.65);
+}
+#residentsOverlay .resident-panel, .house-extras-overlay .house-extras-panel,
+.hm-overlay .hm-panel, .house-save-overlay .house-save-panel {
+  width: 100%; max-width: var(--pg-panel-max-width, 880px); max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px); min-width: 0;
+  background: var(--pg-panel-background, #fff); color: var(--pg-panel-text-color, #172033); border: 1px solid var(--pg-panel-card-border, #cbd5e1);
+  border-radius: var(--pg-panel-radius, 16px); box-shadow: var(--pg-panel-shadow, 0 20px 70px #0005);
+  font-family: var(--pg-base-font, "Yu Gothic UI", Meiryo, sans-serif); line-height: var(--pg-base-line-height, 1.65);
+}
+#residentsOverlay .resident-panel { padding: var(--pg-residents-panel-padding, 22px); text-align: left; }
+#residentsOverlay .panel-head, .house-extras-overlay .house-extras-header,
+.hm-overlay .hm-header, .house-save-overlay .house-save-header {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--pg-panel-header-gap, 12px);
+}
+#residentsOverlay .panel-head { margin-bottom: var(--pg-resident-header-spacing, 12px); }
+.house-extras-overlay .house-extras-header, .hm-overlay .hm-header,
+.house-save-overlay .house-save-header {
+  padding: var(--pg-panel-header-padding, 22px 22px 12px); background: var(--pg-panel-background, #fff); border-bottom: 1px solid var(--pg-panel-card-border, #cbd5e1);
+}
+.house-extras-overlay .house-extras-content, .hm-overlay .hm-body,
+.house-save-overlay .house-save-content { min-height: 0; padding: var(--pg-panel-content-padding, 16px 22px 22px); }
+#residentsOverlay .panel-head h2, .house-extras-overlay .house-extras-heading,
+.hm-overlay .hm-title, .house-save-overlay .house-save-heading {
+  margin: 0; font: 700 var(--pg-panel-heading-size, 22px)/1.4 var(--pg-base-font, "Yu Gothic UI", Meiryo, sans-serif);
+  letter-spacing: normal; color: var(--pg-panel-heading-color, #15334d); overflow-wrap: anywhere;
+}
+#residentsOverlay .panel-head .eyebrow { color: #475569; letter-spacing: .15em; }
+#residentsOverlay .resident-card, .house-extras-overlay .house-extras-entry,
+.hm-overlay .hm-card, .hm-overlay .hm-stat, .house-save-overlay .house-save-slot,
+.house-save-overlay .house-save-migration-slot {
+  min-width: 0; background: var(--pg-panel-card-background, #f8fafc); color: var(--pg-panel-text-color, #172033);
+  border: 1px solid var(--pg-panel-card-border, #cbd5e1); border-radius: var(--pg-panel-card-radius, 12px); overflow-wrap: anywhere;
+}
+#residentsOverlay .resident-name { font-family: var(--pg-base-font, "Yu Gothic UI", Meiryo, sans-serif); color: var(--pg-panel-heading-color, #15334d); }
+#residentsOverlay .resident-description, #residentsOverlay .affection-label,
+.house-extras-overlay .house-extras-note, .house-save-overlay .house-save-note,
+.hm-overlay .hm-stat-label { color: var(--pg-panel-secondary-text, #475569); }
+#residentsOverlay .meter { height: var(--pg-resident-meter-height, 8px); background: var(--pg-panel-meter-background, #e2e8f0); border-radius: var(--pg-resident-meter-radius, 8px); overflow: hidden; }
+#residentsOverlay .meter span { background: var(--pg-panel-meter-fill, #1d4ed8); }
+.house-extras-overlay .house-extras-search-controls { background: var(--pg-panel-background, #fff); }
+.house-extras-overlay .house-extras-label, .house-extras-overlay .house-extras-feedback,
+.house-save-overlay .house-save-slot-title, .hm-overlay .hm-h3 { color: var(--pg-panel-heading-color, #15334d); }
+.house-extras-overlay .house-extras-latest, .hm-overlay .hm-speaker-count {
+  color: var(--pg-panel-badge-text, #155e75); background: var(--pg-panel-badge-background, #ecfeff); border: 1px solid var(--pg-panel-badge-border, #67e8f9);
+  border-radius: var(--pg-panel-badge-radius, 20px); padding: var(--pg-panel-badge-padding, 3px 10px);
+}
+.house-extras-overlay .house-extras-empty, .hm-overlay .hm-empty {
+  color: #172033; background: #fff; border: 2px dashed #94a3b8;
+  border-radius: var(--pg-panel-empty-radius, 12px); padding: var(--pg-panel-empty-padding, 14px); overflow-wrap: anywhere;
+}
+.house-extras-overlay .house-extras-older, .house-save-overlay .house-save-recovery {
+  border: 1px solid #cbd5e1; border-radius: var(--pg-panel-recovery-radius, 12px);
+}
+.hm-overlay .hm-section + .hm-section, .hm-overlay .hm-speaker { border-color: #cbd5e1; }
+.hm-overlay .hm-ph { color: #475569; background: var(--pg-panel-missing-image-background, #f1f5f9); border-color: #94a3b8; }
+.house-save-overlay .house-save-status { color: var(--pg-save-status-text, #15334d); background: var(--pg-save-status-background, #dbeafe); }
+.house-extras-overlay .house-extras-error, .house-save-overlay .house-save-error,
+.house-save-overlay .house-save-warning { color: var(--pg-panel-error-text, #842029); }
+.hm-overlay .hm-error { color: #842029; background: var(--pg-memory-error-background, #fff3f2); border-color: var(--pg-memory-error-border, #d89b9b); }
+#residentsOverlay button, .house-extras-overlay button, .hm-overlay button,
+.house-save-overlay button, #saveNotice button, .house-extras-notice button {
+  min-height: var(--pg-button-min-height, 44px); max-width: 100%; padding: var(--pg-panel-button-padding, 10px 16px);
+  border: 1px solid var(--pg-button-border, #94a3b8); border-radius: var(--pg-button-radius, 9px);
+  background: var(--pg-button-background, #fff); color: var(--pg-button-text, #172033); font: 700 var(--pg-button-font-size, 14px)/1.4 var(--pg-base-font, "Yu Gothic UI", Meiryo, sans-serif);
+  letter-spacing: normal; cursor: pointer; overflow-wrap: anywhere;
+}
+#residentsOverlay .close-button { flex: none; width: 44px; height: 44px; padding: 0; font-size: var(--pg-resident-close-symbol-size, 30px); line-height: 1; }
+#residentsOverlay button:hover, .house-extras-overlay button:hover, .hm-overlay button:hover,
+.house-save-overlay button:hover, #saveNotice button:hover, .house-extras-notice button:hover { background: var(--pg-button-hover, #e0f2fe); }
+#residentsOverlay button:disabled, .house-extras-overlay button:disabled, .hm-overlay button:disabled,
+.house-save-overlay button:disabled { background: #e2e8f0; color: #475569; border-color: #94a3b8; opacity: 1; cursor: not-allowed; }
+.house-extras-overlay .house-extras-search, .house-save-overlay .house-save-select {
+  min-height: var(--pg-button-min-height, 44px); max-width: 100%; min-width: 0; padding: var(--pg-panel-input-padding, 9px);
+  border: 1px solid var(--pg-button-border, #94a3b8); border-radius: var(--pg-panel-input-radius, 8px); background: var(--pg-button-background, #fff); color: var(--pg-button-text, #172033);
+  font: inherit;
+}
+#residentsOverlay :focus-visible, .house-extras-overlay :focus-visible, .hm-overlay :focus-visible,
+.house-save-overlay :focus-visible, #saveNotice :focus-visible, .house-extras-notice :focus-visible {
+  outline: var(--pg-focus-width, 3px) solid var(--pg-focus-color, #b45309); outline-offset: 3px;
+}
+.hm-overlay .hm-body:focus-visible { outline: var(--pg-panel-body-focus-width, 2px) solid var(--pg-panel-body-focus-color, #2263b5); outline-offset: -2px; }
+#saveNotice, #autoWarning, .house-extras-notice.house-extras-notice {
+  background: #fff3f2; color: #842029; border: 1px solid #b14d56;
+  border-radius: 9px; font-family: "Yu Gothic UI", Meiryo, sans-serif; line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#errorScreen.error-screen { background: #142a42; color: #fff; font-family: "Yu Gothic UI", Meiryo, sans-serif; }
+#errorScreen h2 { color: #fff; font-size: 22px; }
+@media (max-width: 600px) {
+  #residentsOverlay.overlay, .house-extras-overlay.house-extras-overlay,
+  .hm-overlay.hm-overlay, .house-save-overlay.house-save-overlay {
+    padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+             max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  }
+  #residentsOverlay .resident-panel, .house-extras-overlay .house-extras-panel,
+  .hm-overlay .hm-panel, .house-save-overlay .house-save-panel {
+    max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px);
+  }
+  #residentsOverlay .resident-panel { padding: 14px; }
+  .house-extras-overlay .house-extras-header, .hm-overlay .hm-header,
+  .house-save-overlay .house-save-header { padding: 14px 14px 10px; }
+  .house-extras-overlay .house-extras-content, .hm-overlay .hm-body,
+  .house-save-overlay .house-save-content { padding: 12px 14px 14px; }
+  #residentsOverlay .panel-head h2, .house-extras-overlay .house-extras-heading,
+  .hm-overlay .hm-title, .house-save-overlay .house-save-heading { font-size: 18px; }
+  #residentsOverlay .resident-list { grid-template-columns: 1fr; }
+  .house-extras-overlay .house-extras-search-controls { top: -12px; }
+  #saveNotice { max-width: calc(100% - 16px); }
+}

@@ -1,0 +1,4 @@
+.cast-choice { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.6rem; margin:.7rem 0; }
+.cast-choice[hidden] { display:none; }
+.cast-choice span { font-size:.9rem; }
+.cast-choice button { margin:0; }

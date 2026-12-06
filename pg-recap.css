@@ -1,0 +1,51 @@
+/* 結末のふり返りと次のおすすめ（pg-recap.js）。
+   結末の画面の既存の並び（全オート 1・引き継ぎ 2・最初から 3・好感度 4・セーブなどのボタン 5）の後ろ、
+   はじめての案内（6）の前に置く。order が同じ 5 のボタンの列より DOM で後ろにあるので、その下に出る。 */
+#game .ending-inner > .pg-recap {
+  order: 5; box-sizing: border-box; display: grid; gap: 6px;
+  width: min(100%, var(--pg-recap-max-width, 640px)); margin: 6px 0 2px; text-align: left;
+}
+#game .ending-inner > .pg-recap[hidden], #game .pg-recap [hidden] { display: none; }
+#game .pg-recap-part {
+  min-width: 0; padding: 8px 12px; border: 1px solid var(--pg-recap-border, #94a3b8);
+  border-radius: var(--pg-button-radius, 9px);
+  background: var(--pg-recap-background, rgba(250,253,255,.94)); color: var(--pg-recap-color, #102438);
+  font-family: var(--pg-base-font, "Yu Gothic UI", Meiryo, sans-serif);
+  font-size: var(--pg-recap-font-size, 14px); line-height: 1.5; overflow-wrap: anywhere;
+}
+#game .pg-recap-part p, #game .pg-recap-part ol, #game .pg-recap-part ul, #game .pg-recap-head { margin: 0; }
+#game .pg-recap-head { font-size: inherit; font-weight: 700; }
+#game .pg-recap .pg-recap-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%;
+  padding: 4px 10px; text-align: left;
+}
+#game .pg-recap-toggle-state { flex: none; font-weight: 400; font-size: var(--pg-guide-small-font, 14px); }
+#game .pg-recap-toggle[aria-expanded="true"] .pg-recap-toggle-state::before { content: "▲ "; }
+#game .pg-recap-toggle[aria-expanded="false"] .pg-recap-toggle-state::before { content: "▼ "; }
+#game .pg-recap-body { display: grid; gap: 6px; padding-top: 6px; }
+#game .pg-recap-who { font-weight: 700; }
+#game .pg-recap-steps { display: grid; gap: 4px; padding: 0; list-style: none; }
+#game .pg-recap-step {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 2px 8px;
+  padding: 4px 0; border-top: 1px dashed var(--pg-recap-border, #94a3b8);
+}
+#game .pg-recap-step-number { font-weight: 700; white-space: nowrap; }
+#game .pg-recap-step-result { display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; }
+#game .pg-recap-step .pg-tag { margin-inline-start: 0; }
+#game .pg-recap-summary { padding-top: 4px; border-top: 1px dashed var(--pg-recap-border, #94a3b8); font-weight: 700; }
+#game .pg-recap-changes { padding-inline-start: 1.3em; }
+#game .pg-recap-next { display: grid; gap: 4px; justify-items: start; }
+#game .pg-recap-next-head { color: var(--pg-recap-accent, #1d4ed8); }
+#game .pg-recap-next-text { font-size: var(--pg-recap-next-font-size, 16px); font-weight: 700; }
+#game .pg-recap-next.is-complete .pg-recap-next-text { color: var(--pg-recap-accent, #1d4ed8); }
+#game .pg-recap-links { display: flex; flex-wrap: wrap; gap: 6px; }
+#game .pg-recap .pg-recap-next-button, #game .pg-recap .pg-recap-link { margin: 2px 0 0; }
+@media (max-width: 600px) {
+  #game .pg-recap-part { padding: 6px 8px; }
+  #game .pg-recap-step { grid-template-columns: auto minmax(0, 1fr); }
+  #game .pg-recap-step-result { grid-column: 1 / -1; justify-self: end; white-space: normal; flex-wrap: wrap; justify-content: flex-end; }
+  #game .pg-recap .pg-recap-next-button { width: 100%; }
+}
+@media (forced-colors: active) {
+  #game .pg-recap-part { border: 2px solid CanvasText; }
+}

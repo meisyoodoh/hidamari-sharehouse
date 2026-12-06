@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>動作診断</title>
+<style>
+body{font:16px/1.6 system-ui,sans-serif;background:#f5f8fc;color:#142a42;margin:0}main{max-width:1100px;margin:auto;padding:1rem}h1{margin-bottom:.3rem}button{background:#142a42;color:white;border:0;border-radius:.4rem;padding:.7rem 1rem;cursor:pointer}table{width:100%;border-collapse:collapse;background:white;margin-top:1rem}th,td{border:1px solid #bcc9d8;padding:.4rem;text-align:left;overflow-wrap:anywhere}th{background:#e3eaf3}.bad{color:#a31717;font-weight:bold}.info{color:#715400}textarea{width:100%;min-height:12rem;box-sizing:border-box}#summary{font-weight:bold;font-size:1.35rem}
+</style>
+<script defer src="cast2/data.js"></script><script defer src="system.js"></script><script defer src="pg-system.js"></script><script defer src="pg-diagnose.js"></script>
+</head><body><main>
+<h1>動作診断</h1><p id="summary" role="status">点検中…</p><button id="copy" type="button" disabled>この結果をコピー</button><p id="copyStatus" role="status"></p><textarea id="fallback" hidden aria-label="コピーする診断結果"></textarea>
+<table><thead><tr><th>分類</th><th>項目</th><th>結果</th><th>詳細</th></tr></thead><tbody id="results"></tbody></table>
+</main><script>
+window.addEventListener('DOMContentLoaded', async () => {
+ const body = document.getElementById('results'), summary = document.getElementById('summary'), button = document.getElementById('copy');
+ try {
+  const rows = await window.PgDiagnose.run({document});
+  const failed = rows.filter(x => x.ok === false).length;
+  const unavailable = rows.filter(x => x.ok === null && x.group === 'ゲームの部品' && x.name === '一覧').length;
+  const note = unavailable ? `確認できなかった項目 ${unavailable} 件（このブラウザーの制限によるもの。ゲームの動作には影響しません）` : '';
+  summary.textContent = failed ? `問題 ${failed} 件` : '問題は見つかりませんでした';
+  if (failed) summary.className = 'bad';
+  const noteEl = document.createElement('p'); noteEl.textContent = note; summary.after(noteEl);
+  const ordered = [...rows.filter(r => r.ok === false), ...rows.filter(r => r.ok !== false)];
+  for (const r of ordered) { const tr = document.createElement('tr'); for (const value of [r.group,r.name,r.ok === true ? 'OK' : r.ok === false ? '問題' : '情報',r.detail]) { const td=document.createElement('td'); td.textContent=value; if(r.ok === false) td.className='bad'; tr.appendChild(td); } body.appendChild(tr); }
+  const output = [summary.textContent,note,...ordered.map(r => `${r.group}｜${r.name}｜${r.ok === true ? 'OK' : r.ok === false ? '問題' : '情報'}｜${r.detail}`)].filter(Boolean).join('\n');
+  button.disabled = false; button.addEventListener('click', async () => { try { await navigator.clipboard.writeText(output); document.getElementById('copyStatus').textContent='コピーしました'; } catch(e) { const t=document.getElementById('fallback'); t.hidden=false; t.value=output; t.focus(); t.select(); document.getElementById('copyStatus').textContent='コピーできませんでした。テキストを選択してコピーしてください。'; } });
+ } catch(e) { summary.textContent='診断を完了できませんでした：' + e.message; }
+});
+</script></body></html>

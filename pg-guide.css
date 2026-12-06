@@ -1,0 +1,86 @@
+.pg-hint-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pg-guide-gap, 6px); padding: var(--pg-guide-padding, 8px); background: var(--pg-hint-background, #eff6ff); color: var(--pg-hint-color, #17324d); border: 1px solid var(--pg-guide-border, #94a3b8); border-radius: var(--pg-guide-radius, 9px); font-size: var(--pg-guide-small-font, 14px); }
+.pg-hint-bar[hidden] { display: none; }
+.pg-hint-label { color: var(--pg-guide-accent, #1d4ed8); font-weight: 700; }
+.pg-hint-lines { flex: 1 1 14em; min-width: 0; line-height: 1.4; max-height: 2.8em; overflow: hidden; }
+.pg-hint-bar button { font-size: inherit; min-height: 32px; }
+#game .dialogue .choice.pg-choice-seen, #game .dialogue .choice.pg-choice-seen:hover, #game .dialogue .choice.pg-choice-seen:focus, #game .dialogue .choice.pg-choice-seen:focus-visible { background: var(--pg-choice-seen-background, rgba(71,85,105,.5)); color: var(--pg-choice-seen-color, #0f172a); }
+.pg-choice-badge { display: inline-block; margin-inline-start: .5em; padding: .1em .4em; border: 1px solid currentColor; border-radius: var(--pg-guide-radius, 9px); background: var(--pg-choice-badge-background, rgba(255,255,255,.72)); color: var(--pg-choice-badge-color, #334155); font-size: var(--pg-guide-small-font, 14px); line-height: 1.4; }
+.pg-guide-overlay { position: absolute; inset: 0; z-index: 1000; display: grid; place-items: center; padding: var(--pg-guide-padding, 8px); background: var(--pg-guide-overlay-background, rgba(15,23,42,.68)); }
+.pg-guide-panel { box-sizing: border-box; display: flex; flex-direction: column; width: min(100%, var(--pg-guide-panel-width, 880px)); max-height: min(100%, 90dvh); overflow: hidden; background: var(--pg-panel-background, #fff); color: var(--pg-panel-text-color, #172033); border: 1px solid var(--pg-guide-border, #94a3b8); border-radius: var(--pg-guide-radius, 9px); }
+.pg-guide-header { display: flex; align-items: center; justify-content: space-between; gap: var(--pg-guide-gap, 6px); padding: var(--pg-guide-padding, 8px); border-bottom: 1px solid var(--pg-guide-border, #94a3b8); }
+.pg-guide-header h2 { margin: 0; }
+.pg-guide-body { overflow: auto; padding: var(--pg-guide-padding, 8px); overscroll-behavior: contain; }
+.pg-guide-section { margin-block-end: 1.5em; overflow-wrap: anywhere; }
+.pg-guide-section h3 { color: var(--pg-guide-accent, #1d4ed8); border-bottom: 1px solid var(--pg-guide-border, #94a3b8); }
+.pg-guide-section p { margin-block: .4em; }
+.pg-guide-setting { display: flex; align-items: center; flex-wrap: wrap; gap: .5em; margin-block: .6em; }
+.pg-guide-table { width: 100%; border-collapse: collapse; }
+.pg-guide-table th, .pg-guide-table td { padding: .35em; border: 1px solid var(--pg-guide-border, #94a3b8); text-align: start; }
+.pg-guide-seen { color: var(--pg-guide-collected-color, #166534); font-weight: 700; }
+.pg-guide-unseen { color: var(--pg-guide-uncollected-color, #9a3412); font-weight: 700; }
+.pg-guide-person { border-bottom: 1px solid var(--pg-guide-border, #94a3b8); padding: .5em 0; }
+.pg-guide-json { box-sizing: border-box; display: block; width: 100%; margin-block: .5em; }
+.pg-guide-section button { margin: .25em; }
+.pg-guide-panel button:focus-visible, .pg-guide-panel select:focus-visible, .pg-guide-panel textarea:focus-visible, .pg-guide-panel input:focus-visible, .pg-hint-bar button:focus-visible { outline: 3px solid var(--pg-focus-color, #b45309); outline-offset: 3px; }
+@media (max-width: 600px) { .pg-guide-overlay { padding: var(--pg-guide-padding, 8px); } .pg-guide-panel { max-height: 100%; } .pg-guide-body { padding: var(--pg-guide-padding, 8px); } .pg-guide-table { font-size: var(--pg-guide-small-font, 14px); } .pg-hint-lines { flex-basis: 100%; } }
+
+.pg-guide-section summary { cursor: pointer; color: var(--pg-guide-accent, #1d4ed8); font-weight: 700; border-bottom: 1px solid var(--pg-guide-border, #94a3b8); }
+.pg-guide-nav { display: flex; flex-wrap: wrap; gap: var(--pg-guide-gap, 6px); }
+.pg-guide-portrait { width: 56px; height: 64px; object-fit: contain; float: inline-start; margin-inline-end: .6em; }
+.pg-guide-person { display: flow-root; }
+.pg-guide-person progress { display: block; width: min(100%, 16em); }
+@media (max-width: 600px), (max-height: 500px) { .pg-hint-bar { flex-wrap: nowrap; padding: 2px 4px; gap: 4px; max-height: 3.5em; overflow: hidden; } .pg-hint-lines { flex: 1 1 0; max-height: 2.8em; } .pg-hint-bar button { min-height: 28px; padding: 2px 4px; } }
+@media print { .pg-guide-overlay { position: static; display: block; background: transparent; } .pg-guide-panel, .pg-guide-body { max-height: none; overflow: visible; } .pg-guide-section { break-inside: avoid; } }
+
+.pg-guide-body { min-height: 0; min-width: 0; overflow-x: auto; }
+.pg-welcome-panel { width: min(100%, var(--pg-guide-panel-width, 880px)); }
+.pg-welcome-actions { display: flex; flex-wrap: wrap; gap: var(--pg-guide-gap, 6px); }
+.pg-guide-ending-tips { margin-block: .5em; padding: var(--pg-guide-padding, 8px); background: var(--pg-hint-background, #eff6ff); color: var(--pg-hint-color, #17324d); border-radius: var(--pg-guide-radius, 9px); }
+@media (max-width: 600px), (max-height: 500px) { .pg-guide-overlay { position: fixed; box-sizing: border-box; max-height: 100dvh; } .pg-guide-panel { max-height: calc(100dvh - 2 * var(--pg-guide-padding, 8px)); min-height: 0; } .pg-guide-table { overflow-wrap: anywhere; } }
+
+
+#game .pg-hint-bar { flex: none; flex-wrap: nowrap; gap: 4px; padding: 2px 4px; }
+#game .pg-hint-lines { flex: 1 1 0; min-width: 0; max-height: none; overflow: hidden; }
+#game .pg-hint-text { display: block; box-sizing: border-box; width: 100%; min-width: 0; min-height: 28px; padding: 2px 0; border: 0; background: transparent; color: inherit; text-align: left; font: inherit; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#game .pg-hint-text[aria-expanded="true"] { white-space: normal; overflow-wrap: anywhere; max-height: 20dvh; overflow-y: auto; }
+#game .pg-hint-bar:has(.pg-hint-text[aria-expanded="true"]) { max-height: none; overflow: visible; }
+#game .pg-hint-open, #game .pg-hint-close { flex: none; min-height: 28px; padding: 2px 4px; white-space: nowrap; }
+#game .dialogue .choice.pg-choice-seen:disabled { opacity: 1; background: var(--pg-choice-seen-background, rgba(71,85,105,.5)); color: var(--pg-choice-seen-color, #0f172a); }
+#game .pg-choice-badge { max-width: 100%; white-space: normal; overflow-wrap: anywhere; vertical-align: middle; }
+#game .pg-guide-nav { min-width: 0; flex-wrap: wrap; }
+#game .pg-guide-nav button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+#game .pg-guide-panel { min-height: 0; }
+#game .pg-guide-body { flex: 1 1 auto; min-height: 0; }
+@media (max-width: 600px), (max-height: 500px) {
+  #game .pg-guide-overlay { inset: 0; padding: var(--pg-guide-padding, 8px); }
+  #game .pg-guide-panel { max-height: calc(100dvh - 2 * var(--pg-guide-padding, 8px)); }
+  #game .pg-guide-person { width: 100%; }
+}
+
+/* 絵を透かしつつ文字付近の輝度を安定させる。下の色と透過率は変更しない。 */
+#game .dialogue .choice {
+  background-image: linear-gradient(rgba(255,255,255,.80), rgba(255,255,255,.80));
+}
+#game .dialogue .choice:disabled { opacity: 1; }
+#game .pg-choice-badge { text-shadow: none; }
+/* 輪郭をコンテナーの内側に収め、スクロール領域端でも切れないようにする。 */
+#game .dialogue .choices { padding: 5px; box-sizing: border-box; }
+#game .pg-guide-body { padding: max(8px, var(--pg-guide-padding, 8px)); }
+#game .pg-guide-header { padding: max(8px, var(--pg-guide-padding, 8px)); }
+@media (max-width: 640px) {
+  #game .pg-guide-table { table-layout: fixed; overflow-wrap: anywhere; }
+  #game .pg-hint-bar { overflow: visible; }
+}
+#game .dialogue .choice.pg-choice-seen,
+#game .dialogue .choice.pg-choice-seen:hover,
+#game .dialogue .choice.pg-choice-seen:focus,
+#game .dialogue .choice.pg-choice-seen:focus-visible,
+#game .dialogue .choice.pg-choice-seen:disabled {
+  background-image: linear-gradient(rgba(255,255,255,.80), rgba(255,255,255,.80));
+}
+#game .dialogue .choice:hover { background-image: linear-gradient(rgba(255,255,255,.80), rgba(255,255,255,.80)); }
+
+@media (max-height: 520px) {
+  #game .pg-guide-panel { max-height: calc(100dvh - 2 * var(--pg-guide-padding, 8px)); }
+  #game .pg-guide-body { min-height: 0; overflow: auto; }
+}

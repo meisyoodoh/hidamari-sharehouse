@@ -1,0 +1,34 @@
+#game .dialogue { padding-bottom: 50px; }
+#game .dialogue::before { content: none; }
+#game .reader-actions {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  min-height: 46px; padding: 3px 6px; box-sizing: border-box;
+  display: flex; align-items: center; gap: 6px;
+  border-radius: 8px; background: var(--pg-actions-background, rgba(250,253,255,.12));
+  color: #18324b; text-shadow: 0 0 3px #fff, 0 1px 2px #fff;
+}
+#game .dialogue .reader-actions button {
+  position: static; margin: 0; min-height: 40px; padding: 6px 14px;
+  border: 1px solid var(--pg-button-border, #94a3b8); border-radius: var(--pg-button-radius, 9px); background: var(--pg-button-background, #fff);
+  color: var(--pg-button-text, #172033); font: 700 var(--pg-button-font-size, 14px)/1.4 var(--pg-base-font, "Yu Gothic UI", Meiryo, sans-serif);
+  text-shadow: none;
+}
+#game .dialogue .reader-actions button:hover:not(:disabled) { background: var(--pg-button-hover, #e0f2fe); }
+#game .dialogue .reader-actions button:disabled { opacity: .55; }
+#game .reader-progress { text-align: center; font-size: 13px; overflow-wrap: anywhere; }
+#game #lineHint { position: static; display: block; width: fit-content; max-width: 100%; margin: 2px 0; }
+@media (max-width: 600px) {
+  #game .dialogue .reader-actions button { padding: 6px 8px; font-size: 13px; }
+  #game .reader-progress { font-size: 12px; }
+}
+
+#game .dialogue.has-choices .reader-actions .next-control:not([hidden]) { display: block; }
+
+
+#game .dialogue .reader-actions #previousButton { order: 0; flex: none; }
+#game .dialogue .reader-actions #undoChoiceButton { order: 1; flex: none; }
+#game .reader-progress { order: 2; flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#game .dialogue .reader-actions #nextButton { order: 3; flex: none; }
+@media (max-width: 600px) {
+  #game .dialogue .reader-actions #undoChoiceButton { max-width: 6.5em; white-space: normal; line-height: 1.1; padding: 2px 4px; }
+}

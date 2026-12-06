@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>こもれびシェアハウス</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cast-switch.css">
+  <link rel="stylesheet" href="extras.css">
+  <link rel="stylesheet" href="memories.css">
+  <link rel="stylesheet" href="save-ui.css">
+  <link rel="stylesheet" href="pg-layout.css">
+  <link rel="stylesheet" href="pg-panels.css">
+  <link rel="stylesheet" href="pg-event.css">
+  <link rel="stylesheet" href="pg-memories.css">
+  <link rel="stylesheet" href="pg-font.css">
+  <link rel="stylesheet" href="pg-view.css">
+  <link rel="stylesheet" href="pg-reader.css">
+  <link rel="stylesheet" href="pg-notice.css">
+  <link rel="stylesheet" href="pg-responsive.css">
+  <link rel="stylesheet" href="pg-polish.css">
+<link rel="stylesheet" href="pg-extra.css">
+  <link rel="stylesheet" href="pg-guide.css">
+  <link rel="stylesheet" href="pg-menu.css">
+  <link rel="stylesheet" href="pg-greet.css">
+  <link rel="stylesheet" href="pg-complete.css">
+  <link rel="stylesheet" href="pg-notes.css">
+  <link rel="stylesheet" href="pg-shortcut.css">
+  <link rel="stylesheet" href="pg-resume.css">
+  <link rel="stylesheet" href="pg-recap.css">
+  <link rel="stylesheet" href="pg-achieve.css">
+  <link rel="stylesheet" href="pg-bond.css">
+  <link rel="stylesheet" href="pg-theme.css">
+  <script src="system.js"></script>
+  <script src="cast-switch.js"></script>
+<script defer src="cast2/data.js"></script>
+  <script defer src="cast2/stage-events.js"></script>
+  <script defer src="pg-system.js"></script>
+  <script defer src="save-kit.js"></script>
+  <script defer src="extras.js"></script>
+  <script defer src="memories.js"></script>
+  <script defer src="save-ui.js"></script>
+  <script defer src="pg-event.js"></script>
+  <script defer src="pg-view.js"></script>
+  <script defer src="pg-reader.js"></script>
+<script defer src="pg-typewriter.js"></script>
+<script defer src="pg-quick.js"></script>
+<script defer src="pg-audio.js"></script>
+<script defer src="pg-stats.js"></script>
+<script defer src="pg-map.js"></script>
+<script defer src="pg-slideshow.js"></script>
+<script defer src="pg-settei.js"></script>
+<script defer src="cast2/side-data.js"></script>
+<script defer src="cast2/rival-k.js"></script>
+<script defer src="pg-side.js"></script>
+<script defer src="cast2/greet-data.js"></script>
+<script defer src="pg-greet.js"></script>
+  <script defer src="pg-complete.js"></script>
+<script defer src="cast2/notes-data.js"></script>
+<script defer src="pg-notes.js"></script>
+<script defer src="pg-shortcut.js"></script>
+<script defer src="pg-resume.js"></script>
+<script defer src="pg-recap.js"></script>
+<script defer src="pg-achieve.js"></script>
+<script defer src="pg-bond.js"></script>
+  <script defer src="pg-meta.js"></script>
+  <script defer src="pg-advice.js"></script>
+  <script defer src="pg-fullauto.js"></script>
+  <script defer src="pg-backup.js"></script>
+  <script defer src="pg-guide.js"></script>
+  <script defer src="pg-keys.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<main id="game" aria-label="恋愛アドベンチャー" data-pg-aria-label="aria.game">
+  <div id="background" class="background"></div><div class="background-shade"></div>
+  <div class="topbar"><div class="brand"><span data-pg-text="top.brand">SHARE HOUSE</span><span id="lapLabel" hidden></span><span id="sceneLabel" data-pg-text="top.scene_default">STORY</span></div><div class="tools"><span id="modeStatus" role="status"></span><button id="skipButton" type="button" aria-pressed="false"><span data-pg-text="skip.button">スキップ </span><span data-pg-text="auto.off">OFF</span></button><button id="autoButton" type="button" aria-pressed="false"><span data-pg-text="top.auto">AUTO </span><span data-pg-text="auto.off">OFF</span></button><button id="guideButton" type="button" data-pg-text="guide.button">攻略メモ</button><button id="fullAutoButton" type="button" aria-pressed="false"><span data-pg-text="fullauto.button">全オート </span><span data-pg-text="auto.off">OFF</span></button><button id="menuButton" type="button" aria-expanded="false" aria-controls="moreTools" data-pg-text="menu.button">メニュー</button><div id="moreTools" class="more-tools"><button id="quickSaveButton" type="button" data-pg-text="quick.save">クイックセーブ</button><button id="quickLoadButton" type="button" data-pg-text="quick.load">クイックロード</button><button id="slideshowButton" type="button" data-pg-text="slideshow.button">イベント画を見る</button><button id="setteiButton" type="button" data-pg-text="settei.button" hidden>設定集</button><button id="sideButton" type="button" data-pg-text="side.button" hidden>おまけの物語</button><button id="achieveButton" type="button" data-pg-text="achieve.button" hidden>実績</button><button id="notesButton" type="button" data-pg-text="notes.button" hidden>住人ノート</button><button id="historyButton" type="button" data-pg-text="top.history">履歴</button><button id="memoriesButton" type="button" data-pg-text="top.memories">思い出</button><button id="galleryButton" type="button" data-pg-text="top.gallery">結末</button><button id="saveButton" type="button" data-pg-text="top.save">セーブ</button><button id="residentsButton" type="button" data-pg-text="top.residents">住人と好感度</button><button id="viewButton" type="button" aria-haspopup="dialog" aria-expanded="false" data-pg-text="top.view">見やすさ</button><button id="titleButton" type="button" data-pg-text="menu.title">題名へ戻る</button></div></div></div>
+  <div id="stage" class="stage" aria-hidden="true"></div>
+  <div id="eventFrame" class="event-frame" hidden><img id="eventImage" alt=""><div id="eventPlaceholder" class="event-placeholder"><span data-pg-text="event.photo">EVENT PHOTO</span><strong data-pg-text="event.placeholder">画像準備中</strong><small data-pg-text="event.placeholder_hint">この場面の写真をお楽しみに</small></div></div>
+  <section id="dialogue" class="dialogue" tabindex="0" role="region" aria-label="会話" data-pg-aria-label="aria.dialogue"><button id="eventImageOnly" class="pg-event-toggle" type="button" aria-pressed="false" hidden data-pg-text="event.image_only">画像のみ</button><div id="hintBar" class="pg-hint-bar" hidden></div><div id="dialogueAnnouncement" aria-live="polite" aria-atomic="true"><div class="dialogue-header"><span id="speaker" class="speaker"></span><span id="lineHint" class="line-hint" aria-hidden="true" data-pg-text="reader.hint">クリック / Enter で次へ</span></div><p id="dialogueText" class="dialogue-text" tabindex="0" aria-label="会話本文" data-pg-aria-label="aria.dialogue_text"></p></div><div id="choices" class="choices"></div><div class="reader-actions"><button id="undoChoiceButton" type="button" hidden data-pg-text="choice.undo">選択前に戻る</button><button id="previousButton" type="button" data-pg-text="reader.back">戻る</button><span id="readerProgress" class="reader-progress" aria-live="polite"></span><button id="nextButton" class="next-control" type="button" data-pg-text="reader.next">次へ</button></div></section>
+  <section id="titleScreen" class="screen title-screen"><div class="title-inner"><div class="eyebrow" data-pg-text="title.eyebrow">A LITTLE STORY OF LOVE &amp; LIFE</div><h1 id="titleText"></h1><p id="subtitleText"></p><div class="title-divider"></div><p id="titleCollection"></p><div id="castChoice" class="cast-choice" hidden><span id="castCurrent"></span><button id="castSwitchButton" class="secondary-button" type="button"></button></div><p id="titleCarry" hidden></p><button id="titleCarryToggle" type="button" hidden></button><button id="titleGuideButton" type="button" data-pg-text="title.guide">はじめての方へ（攻略メモ）</button><p class="title-copy"><span data-pg-text="title.copy_first">同じ屋根の下で過ごす、</span><br><span data-pg-text="title.copy_second">少し特別な毎日がはじまる。</span></p><button id="startButton" class="primary-button" type="button"><span style="float:none" data-pg-text="title.start">物語をはじめる </span><span>→</span></button><div class="title-actions"><button id="titleSlideshowButton" class="secondary-button" type="button" data-pg-text="slideshow.button">イベント画を見る</button><button id="titleSetteiButton" class="secondary-button" type="button" data-pg-text="settei.button" hidden>設定集</button><button id="titleSideButton" class="secondary-button" type="button" data-pg-text="side.button" hidden>おまけの物語</button><button id="titleAchieveButton" class="secondary-button" type="button" data-pg-text="achieve.button" hidden>実績</button><button id="titleNotesButton" class="secondary-button" type="button" data-pg-text="notes.button" hidden>住人ノート</button><button id="continueButton" class="secondary-button" type="button" hidden data-pg-text="title.continue">前回の続き</button><button id="titleLoadButton" class="secondary-button" type="button" data-pg-text="title.load">セーブ・ロード</button><button id="titleMemoriesButton" class="secondary-button" type="button" data-pg-text="title.memories">思い出と記録</button><button id="titleGalleryButton" class="secondary-button" type="button" data-pg-text="title.gallery">結末アルバム</button></div><details id="titleBackup" class="pg-title-backup"><summary data-pg-text="backup.title">記録をまるごと管理</summary></details><p class="keyboard-note" data-pg-text="title.keyboard_hint">クリック / タップ / Enter で会話を進めます</p></div></section>
+  <section id="endingScreen" class="screen ending-screen" hidden><div class="ending-inner"><p class="eyebrow" data-pg-text="ending.eyebrow">THANK YOU FOR PLAYING</p><h2 id="endingHeading" tabindex="-1" data-pg-text="ending.heading">物語の終わり</h2><p id="endingMessage" class="ending-message"></p><p id="endingCollection"></p><p id="endingAdvice"></p><button id="endingFullAutoButton" type="button" data-pg-text="ending.fullauto">続けて全オートで残りを回収</button><div id="endingScores" class="ending-scores"></div><button id="carryButton" class="primary-button" type="button" data-pg-text="ending.carry">好感度を引き継いで次の周回へ</button><button id="retryButton" class="secondary-button" type="button" data-pg-text="ending.retry">最初から（引き継がない）</button><div class="title-actions"><button id="endLoadButton" class="secondary-button" type="button" data-pg-text="ending.load">セーブ・ロード</button><button id="endMemoriesButton" class="secondary-button" type="button" data-pg-text="ending.memories">思い出と記録</button><button id="endGalleryButton" class="secondary-button" type="button" data-pg-text="ending.gallery">結末アルバム</button></div></div></section>
+  <div id="residentsOverlay" class="overlay" hidden><section class="resident-panel" role="dialog" aria-modal="true" aria-labelledby="residentTitle"><div class="panel-head"><div><p class="eyebrow" data-pg-text="residents.eyebrow">PEOPLE IN THE HOUSE</p><h2 id="residentTitle" data-pg-text="residents.heading">住人と好感度</h2></div><button id="closeResidents" class="close-button" type="button" aria-label="閉じる" data-pg-aria-label="aria.close_residents">×</button></div><div id="residentList" class="resident-list"></div></section></div>
+  <div id="autoWarning" role="status" hidden data-pg-text="notice.auto_warning">注意：自動保存停止中</div>
+  <div id="saveNotice" role="status" aria-live="polite" hidden><span id="saveNoticeText"></span><button id="saveNoticeClose" type="button" data-pg-text="notice.close">閉じる</button></div>
+  <div id="errorScreen" class="screen error-screen" hidden><h2 data-pg-text="error.heading">データを読み込めませんでした</h2><p id="errorText"></p></div>
+</main>
+</body>
+</html>
